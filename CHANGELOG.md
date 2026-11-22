@@ -5,6 +5,15 @@ Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
 
+## 1.1.100
+
+Private phone test: the credits open in the Pokédex.
+
+- With UI Theme's DEX+WATCH look on, START > CREDITS now opens inside the
+  Pokédex instead of on plain white pages. Without UI Theme, or on its
+  VANILLA look, the credits look exactly as before.
+
+
 ## 1.1.99
 
 Private phone test: animated Pokémon and a tidier credits menu.
