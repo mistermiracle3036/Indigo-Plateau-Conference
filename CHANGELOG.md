@@ -5,6 +5,16 @@ Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
 
+## 1.1.102
+
+Private phone test: added Pokémon come back in the right order.
+
+- Playing with Expanded mode on, Pokémon that were set aside (party,
+  Day-Care and boxes) come back in their original order, and the restore
+  can no longer stop with an error. This is the shared Expanded Species
+  fix, version 0.8.6.
+
+
 ## 1.1.101
 
 Private phone test: Pokémon stand on the ground in battle.

@@ -1,4 +1,4 @@
-local VERSION = "0.8.3"
+local VERSION = "0.8.6"
 local API_VERSION = 1
 local FIRST_CUSTOM_DEX = 252
 local BASE_ENCOUNTER_WEIGHT = 100
@@ -436,8 +436,52 @@ local function issueText(items)
     return table.concat(lines, "; ")
 end
 
-local function applySpeciesDefaults(definition, generation)
+-- 0.8.4 (REQUESTS 863): `artFrom = "PIKACHU"` borrows that vanilla species' own picture, back and animation
+-- sheet: the game's own imported battle files (the same ones the game's own PIKACHU
+-- record holds), so nothing of the game's art ships in a zip; the definition's palette recolours it.
+-- Explicit spriteFront / spriteBack / anim.sheet in the definition still win.
+-- 0.8.5 (REQUESTS 999): one LITERAL dataset call per file, the only form modkit's ROM-content gate
+-- (MK301) admits in a shipped .lua; add a row here to let another vanilla species lend its art.
+local VANILLA_ART = {
+    PIKACHU = function(v)
+        return v.assets:path("assets/generated/battle/front/pikachu.png"),
+            v.assets:path("assets/generated/battle/back/pikachu_back.png"),
+            v.assets:path("assets/generated/battle/anim/pikachu.png")
+    end,
+    RAICHU = function(v)
+        return v.assets:path("assets/generated/battle/front/raichu.png"),
+            v.assets:path("assets/generated/battle/back/raichu_back.png"),
+            v.assets:path("assets/generated/battle/anim/raichu.png")
+    end,
+}
+local artViews = setmetatable({}, { __mode = "k" })
+
+-- the player's own imported game, seen through the provider mod's dataset view (never bundled)
+local function vanillaArt(id, providerMod)
+    local find = VANILLA_ART[id]
+    if not find or type(providerMod) ~= "table" then return nil end
+    local view = artViews[providerMod]
+    if view == nil then
+        local ok, GameVersion = pcall(require, "src.core.GameVersion")
+        local version = ok and type(GameVersion) == "table" and GameVersion.get and GameVersion.get()
+        local datasets = providerMod.datasets
+        view = (datasets and version and datasets:open(version)) or false
+        artViews[providerMod] = view
+    end
+    if not (view and view.assets) then return nil end
+    return find(view)
+end
+
+local function applySpeciesDefaults(definition, generation, providerMod)
     local record = copy(definition)
+    if type(record.artFrom) == "string" and record.artFrom ~= "" then
+        local front, back, sheet = vanillaArt(record.artFrom, providerMod)
+        if record.spriteFront == nil then record.spriteFront = front end
+        if record.spriteBack == nil then record.spriteBack = back end
+        if type(record.anim) == "table" and record.anim.sheet == nil then
+            record.anim.sheet = sheet
+        end
+    end
     if record.types == nil then record.types = { "NORMAL" } end
     if record.catchRate == nil then record.catchRate = 45 end
     if record.baseExp == nil then record.baseExp = 100 end
@@ -553,7 +597,7 @@ local function speciesPreflight(providerMod, definition, generation)
         return { ok = false, errors = errors, warnings = warnings }
     end
 
-    local record = applySpeciesDefaults(definition, generation)
+    local record = applySpeciesDefaults(definition, generation, providerMod)
     if type(record.id) ~= "string" or record.id == "" then
         addIssue(errors, "id", "must be a non-empty globally namespaced string")
     end
@@ -715,7 +759,7 @@ local function normalizeForRegistration(providerMod, definition, generation)
         "Expanded Species: species definition must have a string id")
 
     generation = generation == 1 and 1 or 2
-    local record = applySpeciesDefaults(definition, generation)
+    local record = applySpeciesDefaults(definition, generation, providerMod)
     local marker = type(record.expandedSpecies) == "table" and record.expandedSpecies or {}
     local desiredDex = record.dex
     if not isInteger(desiredDex) or desiredDex < FIRST_CUSTOM_DEX then
@@ -1495,17 +1539,28 @@ return function(mod, opts)
         -- REQUESTS 860 / 898: indexed entries go back in ascending FULL-frame index per container (see
         -- containerKey), each at its index minus the entries of that container still hidden ahead of it;
         -- that reproduces the original order however many loads hid them. Others keep sequence order.
-        local function indexOf(entry)
+        -- REQUESTS 1128: the key is TOTAL (a strict weak order). 0.8.5 compared index only when both
+        -- entries had one and fell back to sequence otherwise, which cycles (party2/seq1 < daycare/seq2
+        -- < party1/seq3 < party2), and it compared indices across different containers. Now: indexed
+        -- entries first, grouped by container key, then index, then sequence, then list position.
+        local decorated = {}
+        for position, entry in ipairs(guardian.missing) do
             local source = type(entry) == "table" and entry.source
-            return containerKey(source) and tonumber(source.index) or nil
+            local key = containerKey(source)
+            local index = key and tonumber(source.index) or nil
+            local sequence = type(entry) == "table" and tonumber(entry.sequence) or 0
+            decorated[position] = { entry = entry, indexed = index and 0 or 1,
+                key = index and key or "", index = index or 0, sequence = sequence or 0,
+                position = position }
         end
-        table.sort(guardian.missing, function(left, right)
-            local li, ri = indexOf(left), indexOf(right)
-            if li and ri and li ~= ri then return li < ri end
-            local leftSequence = type(left) == "table" and left.sequence or 0
-            local rightSequence = type(right) == "table" and right.sequence or 0
-            return (tonumber(leftSequence) or 0) < (tonumber(rightSequence) or 0)
+        table.sort(decorated, function(left, right)
+            if left.indexed ~= right.indexed then return left.indexed < right.indexed end
+            if left.key ~= right.key then return left.key < right.key end
+            if left.index ~= right.index then return left.index < right.index end
+            if left.sequence ~= right.sequence then return left.sequence < right.sequence end
+            return left.position < right.position
         end)
+        for position, row in ipairs(decorated) do guardian.missing[position] = row.entry end
         local heldAhead = {}   -- container key -> count of its entries kept hidden so far
         for _, entry in ipairs(guardian.missing) do
             local mon = type(entry) == "table" and entry.mon
