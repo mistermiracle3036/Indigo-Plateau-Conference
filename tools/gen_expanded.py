@@ -264,6 +264,10 @@ def main(argv):
         if not e.get("activation_allowed"):
             continue
         for u in e["uses"]:
+            # A use with no trainer slot is another mod's (catalog 2026-11-28.1:
+            # Gloom Patrol's PIKABLU/RAIBLU gifts carry only scope + note).
+            if "trainer" not in u:
+                continue
             got = gen_slot(u["scope"], u["trainer"], u["strength"], u["party_size"], u["slot"])
             if got != e["registry_id"]:
                 fails.append(f"catalog use {e['registry_id']} @ {u['trainer']} {u['strength']} "

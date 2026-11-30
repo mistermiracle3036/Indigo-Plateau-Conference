@@ -5,6 +5,15 @@ Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
 
+## 1.1.101
+
+Private phone test: Pokémon stand on the ground in battle.
+
+- Eleven of the added Pokémon (Piplup, Gible, Gabite, Metagross, Starly,
+  Riolu, Zorua, Zoroark, Trubbish, Wimpod, Feebas) no longer float in
+  battle: they stand on the same line as Crystal's own Pokémon.
+
+
 ## 1.1.100
 
 Private phone test: the credits open in the Pokédex.
