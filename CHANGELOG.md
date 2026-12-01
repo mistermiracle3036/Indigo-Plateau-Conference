@@ -5,6 +5,15 @@ Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
 
+## 1.1.103
+
+Private phone test: the added Pokémon load alongside Johto Quest Pack.
+
+- With Johto Quest Pack also installed, the added Pokémon both mods share
+  (Piplup and the rest) were refused at load and missing. They load now.
+  This is the shared Expanded Species fix, version 0.8.7.
+
+
 ## 1.1.102
 
 Private phone test: added Pokémon come back in the right order.
