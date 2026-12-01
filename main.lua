@@ -43,7 +43,7 @@
 local Runtime = require("src.mods.Runtime")
 
 return function(mod)
-  local VERSION = "1.1.104"
+  local VERSION = "1.1.105"
   local MOD_ID = "indigo_conference"
   local weightedTeams = assert(load(assert(mod:read("weighted_teams.lua")), "IPC teams"))()
   -- 1.1.69: the approved expanded track, the reviewed developer
@@ -2621,10 +2621,10 @@ return function(mod)
   mod.options:define({
     { key = "probe_rows", type = "toggle",
       label = "Diagnostic rows", default = false },
-    -- 1.1.69 (2026-10-12): player-facing, default Gen 1/2 = IPC
-    -- adds no species at all. Read ONCE at load (species can only be added
-    -- before the registries freeze), so a change applies after a restart --
-    -- the label says so and the host says so in game.
+    -- 1.1.69 (2026-10-12): player-facing; picks the Conference's
+    -- teams. Since 1.1.105 the species are registered on both settings
+    --. Read ONCE at load, so a change applies after a
+    -- restart -- the label says so and the host says so in game.
     { key = "team_set", type = "choice",
       label = "Teams (restart)",
       choices = { { "Gen 1/2", "gen12" }, { "Expanded", "expanded" } },
@@ -2735,12 +2735,15 @@ return function(mod)
   -- TEAM SETTING + SHARED SPECIES (1.1.69; contract "Shared Pokemon
   -- identity" in exchange/CONTRACTS.md).
   --
-  -- Gen 1/2 (the default) is ZERO FOOTPRINT: the embedded runtime is not even
-  -- loaded, so IPC registers nothing, enrols in no election and touches no
-  -- other mod's species (exchange/work-orders/ipc-gen12-zero-footprint-
-  -- requirement.md). Expanded registers every catalog species IPC's teams
-  -- use through registerShared, which shares an identical record with JQP or
-  -- the framework and refuses -- visibly, in [ERRS] -- a different one.
+  -- 1.1.105 (2026-12-01):
+  --  IPC registers every catalog species its
+  -- teams use on BOTH team sets. Through 1.1.104 Gen 1/2 was zero footprint,
+  -- so a Pokemon of one of these species snagged from another mod's trainer
+  -- (Trainer Journey lends them) was held out of the party by the Expanded
+  -- Species save guardian after a switch to Gen 1/2. The team setting now
+  -- decides only which teams the Conference draws. registerShared shares an
+  -- identical record with JQP or the framework and refuses -- visibly, in
+  -- [ERRS] -- a different one.
   --
   -- WHEN: here, in the entry chunk. Registries freeze at the merge boundary
   -- after every mod loads (engine Loader.lua:2151-2153), and mod.options:get
@@ -2757,7 +2760,7 @@ return function(mod)
   local BOOT_TEAM_SET = teamSetting()
   local EXPANDED_IDS, REGISTERED = {}, {}
   for _, row in ipairs(SPECIES_INDEX) do EXPANDED_IDS[row.id] = true end
-  if BOOT_TEAM_SET == "expanded" then
+  do   -- every team set since 1.1.105 (see above)
     local ok, err = pcall(function()
       local api = load(assert(mod:read("lib/expanded_species_runtime.lua")),
         "IPC species runtime")()(mod, { embedded = true })

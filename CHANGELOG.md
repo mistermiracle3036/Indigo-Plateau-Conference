@@ -5,6 +5,17 @@ Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
 
+## 1.1.105
+
+Private phone test: the added Pokémon stay in the game on every team setting.
+
+- The 69 Pokémon Indigo adds (Venipede, Gible, Riolu and the rest) now exist
+  whether Teams is set to Gen 1/2 or Expanded. A Pokémon of one of these
+  species that you caught or snagged elsewhere stays in your party when you
+  switch Teams back to Gen 1/2. The setting still decides which teams the
+  Conference uses.
+
+
 ## 1.1.104
 
 Private phone test: a soft reset no longer carries a tournament battle over.

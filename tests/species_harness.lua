@@ -2,7 +2,7 @@
 -- Run from the engine checkout:
 --   luajit ../Indigo-Plateau-Conference/tests/species_harness.lua [ipc dir] [expanded-species dir]
 -- Proves, on the real Loader and the real embedded runtime:
---   * Gen 1/2 (default): IPC registers NO species and reports nothing;
+--   * Gen 1/2 (default): every species registers too (1.1.105), nothing in [ERRS];
 --   * Expanded: all of species_index.lua registers, nothing in [ERRS];
 --   * Expanded beside the Expanded Species framework, in both load orders:
 --     same species, no conflict.
@@ -102,7 +102,7 @@ local function strings(t, out, depth)
   return out
 end
 
--- 1. Gen 1/2: zero footprint.
+-- 1. Gen 1/2: every species registered (1.1.105; zero footprint before).
 do
   local run = boot({ folder(IPC) }, "gen12")
   local m = run.mods.indigo_conference
@@ -125,8 +125,10 @@ do
   check(not text["Let's test art!"] and not text["A fine test!"]
     and not text["Let's test this\nnew look!"] and not text["Thanks for trying!"],
     "placeholder lines no longer registered")
-  local n = countRegistered(run)
-  check(n == 0, ("gen12: IPC registered %d species (want 0)"):format(n))
+  -- 1.1.105 (2026-12-01):
+  -- Gen 1/2 registers every species too; it was zero (0 of 69) through 1.1.104.
+  local n, missing = countRegistered(run)
+  check(n == #index, ("gen12: %d/%d registered; missing %s"):format(n, #index, table.concat(missing, ",")))
   local e = ipcErrors(run)
   check(#e == 0, "gen12: no errors: " .. table.concat(e, " | "))
   run.release()
