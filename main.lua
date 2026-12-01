@@ -43,7 +43,7 @@
 local Runtime = require("src.mods.Runtime")
 
 return function(mod)
-  local VERSION = "1.1.103"
+  local VERSION = "1.1.104"
   local MOD_ID = "indigo_conference"
   local weightedTeams = assert(load(assert(mod:read("weighted_teams.lua")), "IPC teams"))()
   -- 1.1.69: the approved expanded track, the reviewed developer
@@ -3960,6 +3960,24 @@ return function(mod)
     local ok, err = pcall(place, ev and ev.mapId)
     if not ok then errs("map.entered\n%s", tostring(err)) end
   end)
+
+  -- 1.1.104: a soft reset (A+B+START+SELECT, engine
+  -- Game2:softReset at v0.4.8) drops the world WITHOUT battle.ended and
+  -- without reloading mods, so these locals outlived the battle they
+  -- belonged to. A stale ourBattle sent the NEXT battle anywhere -- a wild
+  -- one, a Route trainer, Snag's Sewer Circuit -- through the tournament
+  -- wrapper (heal, PICK 1/3, or newDraw's assert). All of it is per-world
+  -- state; the saved tournament (mod.save "pending", the card) reloads
+  -- from the save as usual.
+  local function resetSessionState()
+    ourBattle = false
+    activePlayerParty = nil
+    escortPending = false
+    spawnedFoeKey = nil
+    spawnedIds = {}
+  end
+  mod.events:on("save.loading", function() resetSessionState() end)
+  mod.events:on("save.created", function() resetSessionState() end)
 
   mod.events:on("game.ready", function()
     local called, villaOk, villaErr = pcall(syncVillaGuest)

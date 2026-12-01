@@ -59,6 +59,7 @@ docs/sprite-sources/sirwhibbles_team_rocket.png
 docs/sprite-sources/wes.png
 tests/cups_test.lua
 tests/species_harness.lua
+tests/soft_reset_test.lua
 tools/check_sprites.py
 tools/draft_new_challengers.py
 tools/team_sources/IPC-new-challengers-2026-11-01.json

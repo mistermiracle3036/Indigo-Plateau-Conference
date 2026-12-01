@@ -5,6 +5,16 @@ Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
 
+## 1.1.104
+
+Private phone test: a soft reset no longer carries a tournament battle over.
+
+- Resetting with A+B+START+SELECT during a Conference battle, then
+  continuing, could make your next battle anywhere act like a tournament
+  round: a heal, the "PICK 1/3" screen, or a crash. Loading a save now
+  clears it.
+
+
 ## 1.1.103
 
 Private phone test: the added Pokémon load alongside Johto Quest Pack.
