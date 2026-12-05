@@ -5,6 +5,14 @@ Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
 
+## 1.1.106
+
+Private phone test: the credits match the other mods again.
+
+- Carries the shared credits screen's newest version (library v10): a prop
+  used by several mods is listed once, with the mods that use it.
+
+
 ## 1.1.105
 
 Private phone test: the added Pokémon stay in the game on every team setting.
