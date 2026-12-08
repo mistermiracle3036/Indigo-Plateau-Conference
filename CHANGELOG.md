@@ -5,6 +5,19 @@ Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
 
+## 1.1.107
+
+Private phone test: fixes from an outside review.
+
+- Winning a cup is recorded on your team the moment the final round ends,
+  so it can never be lost by visiting another Conference first, and only
+  the Pokémon that won it get the credit (boxing one before the send-off no
+  longer passes the win to a replacement).
+- Another venue's host no longer calls a cup you already won "forfeit".
+- After a soft reset and CONTINUE, the arena has one challenger and one
+  announcer, and no fight starts before the announcer calls the round.
+
+
 ## 1.1.106
 
 Private phone test: the credits match the other mods again.

@@ -43,7 +43,7 @@
 local Runtime = require("src.mods.Runtime")
 
 return function(mod)
-  local VERSION = "1.1.106"
+  local VERSION = "1.1.107"
   local MOD_ID = "indigo_conference"
   local weightedTeams = assert(load(assert(mod:read("weighted_teams.lua")), "IPC teams"))()
   -- 1.1.69: the approved expanded track, the reviewed developer
@@ -2952,7 +2952,12 @@ return function(mod)
   round = function() return tonumber(mod.save:get("round", 1)) or 1 end
   local function pending() return mod.save:get("pending", false) == true end
 
-  local function setRound(n) mod.save:set("round", n) end
+  local function setRound(n)
+    mod.save:set("round", n)
+    if (tonumber(n) or 1) <= ROUNDS then
+      mod.save:set("winRecorded", false)
+    end
+  end
   local function setPending(v) mod.save:set("pending", v and true or false) end
 
   ----------------------------------------------------------------------
@@ -3403,9 +3408,30 @@ return function(mod)
 
   local function despawn(name)
     local id = spawnedIds[name]
-    if not id then return end
     spawnedIds[name] = nil
-    pcall(function() mod.world:removeNpc(id) end)
+    if id then
+      pcall(function() mod.world:removeNpc(id) end)
+    end
+    -- World:load reuses game.data.gen2Maps across a soft reset + Continue
+    -- (engine/src/world/gen2/World.lua:764, :814, :8557), so runtime objects
+    -- appended before a reset outlive spawnedIds. Sweep our owned runtime
+    -- rows by mapId .. "_obj_" .. obj.index so no stale or armed duplicate stays.
+    local okOw, world = pcall(function() return mod.world and mod.world:overworld() end)
+    local maps = okOw and world and world.maps
+    if type(maps) ~= "table" then return end
+    for _, mapId in ipairs({ ARENA, LOBBY }) do
+      local objs = maps[mapId] and maps[mapId].objects
+      if type(objs) == "table" then
+        for i = #objs, 1, -1 do
+          local obj = objs[i]
+          if obj and obj.runtime and obj.owner == mod.id
+              and obj.name == name and obj.index ~= nil then
+            local rid = mapId .. "_obj_" .. tostring(obj.index)
+            pcall(function() mod.world:removeNpc(rid) end)
+          end
+        end
+      end
+    end
   end
 
   ----------------------------------------------------------------------
@@ -3547,7 +3573,6 @@ return function(mod)
   --    (Game2/World dataTable), so this is runtime-only by construction --
   --    nothing to persist, nothing to repair, redone each session from the
   --    lobby the player must walk through anyway.
-  --
   -- 2) LIVE REPAINT, the fallback for a save restored INSIDE the arena,
   --    where the pool built them before any lobby code ran. NPC:setSpriteDef
   --    is the engine's own `variablesprite` path -- the cart itself reskins
@@ -3727,7 +3752,12 @@ return function(mod)
     -- mustached tournament announcer, and the escort voice has been
     -- "GENTLEMAN" since 0.5.0 -- he finally gets his body. He is the one
     -- who STARTS the rounds; the challengers spawn unarmed.
-    if not objectNamed(world, ARENA, MC_NAME) then
+    local existingMc = objectNamed(world, ARENA, MC_NAME)
+    if existingMc then
+      if existingMc.x and existingMc.y then
+        taken[#taken + 1] = { existingMc.x, existingMc.y }
+      end
+    else
       local ax, ay = bestCell(world, taken)
       if ax then
         taken[#taken + 1] = { ax, ay }
@@ -3807,6 +3837,52 @@ return function(mod)
                     lossText = foe.lossKey }
     return true
   end
+
+  ----------------------------------------------------------------------
+  -- The ribbon contract with kanto_ribbons (mistermiracle3036/Ribbons).
+  --
+  -- Shaped exactly like Kanto Contests' mon.contestWins: the win is
+  -- recorded ON THE MON, keyed by venue, so it survives boxing, evolution
+  -- and trading the way the ribbon it earns does -- and so a resolver can
+  -- apply it retroactively from save state alone rather than having to
+  -- catch a live event.
+  --
+  -- Written UNCONDITIONALLY, for the reason kanto_ribbons/main.lua:852-854
+  -- gives about contestWins: NOT gated on Ribbons being installed, so a
+  -- player who installs it later still earns the ribbon for a run already
+  -- won, and one who uninstalls it keeps the record. This mod never reads
+  -- the field back and nothing anywhere revokes it.
+  --
+  -- Keyed by MAP ID, not town name: it is stable across all Gen 2 manifests,
+  -- and "INDIGO PLATEAU" has a space in it. One Conference
+  -- ribbon is the agreed design, so the resolver only needs "any venue
+  -- count > 0" -- but per-venue counts cost nothing to write here and
+  -- leave per-venue ribbons open later without a save migration.
+  --
+  -- The WHOLE PARTY is credited, following the Winning/Victory tower
+  -- ribbons in that mod rather than the single-performer contest one: a
+  -- four-round card is won by the team, not by the last mon standing.
+  ----------------------------------------------------------------------
+  local function recordConferenceWin(venueId)
+    if not venueId then probe("RIBBON NOVENUE") return false end
+    local save  = mod.game and mod.game.save
+    local party = save and save.party
+    if type(party) ~= "table" then probe("RIBBON NOPARTY") return false end
+    local n = 0
+    for _, mon in ipairs(party) do
+      if type(mon) == "table" then
+        local wins = mon.conferenceWins
+        if type(wins) ~= "table" then wins = {} mon.conferenceWins = wins end
+        wins[venueId] = (tonumber(wins[venueId]) or 0) + 1
+        n = n + 1
+      end
+    end
+    probe("RIBBON OK\n%d mon", n)
+    return n > 0
+  end
+
+  local function runVenue() return mod.save:get("runVenue", nil) end
+  local function setRunVenue(id) mod.save:set("runVenue", id) end
 
   ----------------------------------------------------------------------
   -- Round reconciliation.
@@ -3920,6 +3996,15 @@ return function(mod)
       end
       local n = round() + 1
       setRound(n)
+      if n > ROUNDS then
+        -- Credit the ACTUAL winning party right as the final ends, before
+        -- the player can visit a PC box or another venue's host.
+        local card = mod.save:get("weightedCard")
+        local wonVenue = runVenue() or select(2, venue())
+          or (type(card) == "table" and card.venue) or nil
+        local okWin, recorded = pcall(recordConferenceWin, wonVenue)
+        if okWin and recorded then mod.save:set("winRecorded", true) end
+      end
       probe(n > ROUNDS and "CARD CLEARED" or ("ROUND %d"):format(n))
       escortPending = "win"
     end)
@@ -3973,11 +4058,32 @@ return function(mod)
   -- state; the saved tournament (mod.save "pending", the card) reloads
   -- from the save as usual.
   local function resetSessionState()
+    despawn(FOE_NAME)
+    despawn(MC_NAME)
+    despawn(HOST_NAME)
+    despawn(EXIT_NAME)
     ourBattle = false
     activePlayerParty = nil
     escortPending = false
     spawnedFoeKey = nil
     spawnedIds = {}
+    -- Game2:softReset discards the old World before save.loading fires, and
+    -- the new World reuses game.data.gen2Maps (World.lua:764, :814). Purge
+    -- our runtime objects directly from gen2Maps before startWorld() runs.
+    local maps = mod.game and mod.game.data and mod.game.data.gen2Maps
+    if type(maps) == "table" then
+      for _, mapId in ipairs({ ARENA, LOBBY }) do
+        local objs = maps[mapId] and maps[mapId].objects
+        if type(objs) == "table" then
+          for i = #objs, 1, -1 do
+            local obj = objs[i]
+            if obj and obj.runtime and obj.owner == mod.id then
+              table.remove(objs, i)
+            end
+          end
+        end
+      end
+    end
   end
   mod.events:on("save.loading", function() resetSessionState() end)
   mod.events:on("save.created", function() resetSessionState() end)
@@ -4098,48 +4204,6 @@ return function(mod)
   -- rather than papering over the symptom.
 
   ----------------------------------------------------------------------
-  -- The ribbon contract with kanto_ribbons (mistermiracle3036/Ribbons).
-  --
-  -- Shaped exactly like Kanto Contests' mon.contestWins: the win is
-  -- recorded ON THE MON, keyed by venue, so it survives boxing, evolution
-  -- and trading the way the ribbon it earns does -- and so a resolver can
-  -- apply it retroactively from save state alone rather than having to
-  -- catch a live event.
-  --
-  -- Written UNCONDITIONALLY, for the reason kanto_ribbons/main.lua:852-854
-  -- gives about contestWins: NOT gated on Ribbons being installed, so a
-  -- player who installs it later still earns the ribbon for a run already
-  -- won, and one who uninstalls it keeps the record. This mod never reads
-  -- the field back and nothing anywhere revokes it.
-  --
-  -- Keyed by MAP ID, not town name: it is stable across all Gen 2 manifests,
-  -- and "INDIGO PLATEAU" has a space in it. One Conference
-  -- ribbon is the agreed design, so the resolver only needs "any venue
-  -- count > 0" -- but per-venue counts cost nothing to write here and
-  -- leave per-venue ribbons open later without a save migration.
-  --
-  -- The WHOLE PARTY is credited, following the Winning/Victory tower
-  -- ribbons in that mod rather than the single-performer contest one: a
-  -- four-round card is won by the team, not by the last mon standing.
-  ----------------------------------------------------------------------
-  local function recordConferenceWin(venueId)
-    if not venueId then probe("RIBBON NOVENUE") return end
-    local save  = mod.game and mod.game.save
-    local party = save and save.party
-    if type(party) ~= "table" then probe("RIBBON NOPARTY") return end
-    local n = 0
-    for _, mon in ipairs(party) do
-      if type(mon) == "table" then
-        local wins = mon.conferenceWins
-        if type(wins) ~= "table" then wins = {} mon.conferenceWins = wins end
-        wins[venueId] = (tonumber(wins[venueId]) or 0) + 1
-        n = n + 1
-      end
-    end
-    probe("RIBBON OK\n%d mon", n)
-  end
-
-  ----------------------------------------------------------------------
   -- Venue-bound runs (0.9.5).
   --
   -- DEVICE BUG: win round 1 in Violet, walk to Goldenrod, and the host
@@ -4160,8 +4224,6 @@ return function(mod)
   -- is ADOPTED by the current venue rather than forfeited, so an upgrade
   -- mid-run does not eat the player's progress.
   ----------------------------------------------------------------------
-  local function runVenue() return mod.save:get("runVenue", nil) end
-  local function setRunVenue(id) mod.save:set("runVenue", id) end
 
   -- 18 columns, from TextBox.lua's MAX_COLS. Over-length lines soft-wrap
   -- and scroll the page (TextBox.lua:164) rather than clipping, which is
@@ -4215,17 +4277,20 @@ return function(mod)
     local r = round()
     local rows
 
-    -- Before anything reads the round: a run in progress that belongs to
-    -- another venue is forfeit here. Only when a round has actually been
-    -- won (r > 1) is there anything to forfeit or to tell the player
-    -- about; at round 1 this is a silent re-binding.
+    -- Before anything reads the round: a run IN PROGRESS (1 < r <= ROUNDS)
+    -- that belongs to another venue is forfeit here. A completed four-round
+    -- card (r > ROUNDS) is already won, never forfeit; settle its ribbon
+    -- record if migrating an older save, then draw fresh here.
     local owner = runVenue()
     local forfeited = false
     if venueId and owner and owner ~= venueId then
+      if r > ROUNDS and mod.save:get("winRecorded", false) ~= true then
+        pcall(recordConferenceWin, owner)
+      end
       probe("VENUE SWITCH\n%s -> %s", tostring(owner), tostring(venueId))
       setRound(1)
       newDraw()
-      forfeited = r > 1
+      forfeited = r > 1 and r <= ROUNDS
       r = 1
     end
     if venueId then setRunVenue(venueId) end
@@ -4274,11 +4339,11 @@ return function(mod)
         { "text", venueSendoff(town, title) },
         { "text", "Come back and\nwe'll draw again." },
       }
-      -- Before the redraw, and inside the same branch that only a
-      -- completed four-round card can reach, so it fires exactly once
-      -- per win. pcall'd: a ribbon record must never cost the player
-      -- their send-off.
-      pcall(recordConferenceWin, venueId)
+      -- New wins record conferenceWins at Round 4 battle.ended on the actual
+      -- winning lineup; this fallback covers saves already saved at round 5.
+      if mod.save:get("winRecorded", false) ~= true then
+        pcall(recordConferenceWin, venueId)
+      end
       setRound(1)
       newDraw()     -- repeatable: clearing the card genuinely redraws it now
     elseif r == 1 then

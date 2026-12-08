@@ -1,19 +1,24 @@
--- Engine-backed load test for 1.1.69's species registration.
+-- Engine-backed load test for 1.1.69+ / 1.1.105 species registration.
 -- Run from the engine checkout:
 --   luajit ../Indigo-Plateau-Conference/tests/species_harness.lua [ipc dir] [expanded-species dir]
 -- Proves, on the real Loader and the real embedded runtime:
---   * Gen 1/2 (default): every species registers too (1.1.105), nothing in [ERRS];
+--   * Gen 1/2 (default): every species registers too (1.1.105), nothing in [ERRS],
+--     and loading a save with owned or loaned custom-species Pokemon keeps them
+--     in save.party without quarantine;
 --   * Expanded: all of species_index.lua registers, nothing in [ERRS];
---   * Expanded beside the Expanded Species framework, in both load orders:
---     same species, no conflict.
+--   * Expanded beside Expanded Species, in BOTH actual resolved load orders
+--     (enforced via options.modOrder and verified on run.loader.order);
+--   * Expanded beside Johto Quest Pack (+ Trainer Journey, when present in ROOT),
+--     in BOTH actual resolved load orders.
 package.path = "./?.lua;./?/init.lua;" .. package.path
 love = love or require("tests.love_stub")
 local GameVersion = require("src.core.GameVersion")
 GameVersion.current = "crystal"
-require("src.core.Version").engine = "0.3.51"
+require("src.core.Version").engine = "0.4.9"
 local Sdk = require("tests.modkit.sdk")
 local SaveData = require("src.core.SaveData")
 local Runtime = require("src.mods.Runtime")
+local Mon = require("src.battle.gen2.Mon")
 
 local IPC = ((arg and arg[1]) or "../Indigo-Plateau-Conference"):gsub("\\", "/")
 local ES = ((arg and arg[2]) or "../Expanded-Species"):gsub("\\", "/")
@@ -27,17 +32,12 @@ local function check(ok, what)
   if ok then pass = pass + 1 else fail = fail + 1; print("FAIL " .. what) end
 end
 
--- The fixture dataset is Gen 1 only, so IPC's vanilla trainer patches would
--- not resolve. Merge into the real imported Crystal data instead: every
--- generated file, keyed by its name (pokemon, moves, trainers, ...).
 local CACHE = (os.getenv("APPDATA") or ""):gsub("\\", "/") .. "/pokemon-love2d/crystal/data/generated/"
 local function crystalData()
   local data = {}
   local names = { "pokemon", "moves", "trainers", "items", "maps", "events", "sprites",
                   "icons", "palettes", "pokedex", "text", "constants", "encounters",
                   "type_chart", "tilesets", "scripts", "marts", "landmarks",
-                  -- data.audio.cries: the derived cries (1.1.76) name vanilla
-                  -- bases, which the loader resolves against it
                   "audio" }
   for _, n in ipairs(names) do
     local f = loadfile(CACHE .. n .. ".lua")
@@ -47,13 +47,14 @@ local function crystalData()
 end
 
 local realLoadOptions = SaveData.loadOptions
-local function boot(folders, teamSet)
+local function boot(folders, teamSet, modOrder)
   SaveData.loadOptions = function(...)
     local o = realLoadOptions(...) or {}
     o.modOptions = o.modOptions or {}
     o.modOptions.indigo_conference = { team_set = teamSet }
     o.mods = o.mods or {}
     for _, f in ipairs(folders) do o.mods[f] = nil end
+    if modOrder then o.modOrder = modOrder end
     return o
   end
   local run
@@ -66,6 +67,13 @@ local function boot(folders, teamSet)
   end
   SaveData.loadOptions = realLoadOptions
   return run
+end
+
+local function orderPos(run, modId)
+  for i, id in ipairs((run and run.loader and run.loader.order) or {}) do
+    if id == modId then return i end
+  end
+  return nil
 end
 
 local function ipcErrors(run)
@@ -92,7 +100,6 @@ local function countRegistered(run)
   return n, missing
 end
 
--- Every string anywhere under t (depth-limited), for "did this text land".
 local function strings(t, out, depth)
   out = out or {}; depth = depth or 0
   if type(t) == "string" then out[t] = true
@@ -102,16 +109,12 @@ local function strings(t, out, depth)
   return out
 end
 
--- 1. Gen 1/2: every species registered (1.1.105; zero footprint before).
+-- 1. Gen 1/2: every species registered (1.1.105) AND owned/loaned save mons survive save.loading.
 do
   local run = boot({ folder(IPC) }, "gen12")
   local m = run.mods.indigo_conference
   check(m and m.state == "loaded", "gen12: IPC loaded (" .. tostring(m and m.state) .. ")")
-  -- 1.1.74: the developer guests' approved lines reach the merged text, and
-  -- the colour-test / sprite-test placeholders are gone from it
   local lines = assert(loadfile(IPC .. "/dev_lines.lua"))()
-  -- the text registry's mod-contributed values (on Gen 2 `text` targets
-  -- data.gen2Text, not data.text -- engine Schemas.lua R.text)
   local reg = run.loader.content and run.loader.content.text
   local text = strings(reg and reg:items() or {})
   local landed, total = 0, 0
@@ -120,15 +123,35 @@ do
     for _, f in ipairs({ "intro", "win", "loss" }) do if text[l[f]] then landed = landed + 1 end end
   end
   check(landed == total, ("dev lines in merged text: %d/%d"):format(landed, total))
-  -- the placeholders' seen/win texts (colour tests; sprite tests) -- chat is
-  -- spoken by script, never registered, so it cannot be checked here
   check(not text["Let's test art!"] and not text["A fine test!"]
     and not text["Let's test this\nnew look!"] and not text["Thanks for trying!"],
     "placeholder lines no longer registered")
-  -- 1.1.105 (2026-12-01):
-  -- Gen 1/2 registers every species too; it was zero (0 of 69) through 1.1.104.
   local n, missing = countRegistered(run)
   check(n == #index, ("gen12: %d/%d registered; missing %s"):format(n, #index, table.concat(missing, ",")))
+
+  -- Simulate loading a save containing an owned custom-species Pokemon and a
+  -- loaned custom-species Pokemon while IPC is on Gen 1/2 teams.
+  local fakeSave = {
+    version = "crystal",
+    party = {
+      { species = "GARDEVOIR", level = 36, hp = 90 },
+      { species = "LUCARIO", level = 32, hp = 80, tjLoan = true },
+      { species = "OBSTAGOON", level = 40, hp = 110 },
+    },
+    boxes = {},
+    modData = {},
+  }
+  local fakeGame = { data = run.data, save = fakeSave }
+  run.loader.game = fakeGame
+  Runtime.emit("game.ready", { game = fakeGame })
+  Runtime.emit("save.loading", { raw = fakeSave })
+  for _, mon in ipairs(fakeSave.party) do Mon.syncIdentity(mon, run.data) end
+  check(#fakeSave.party == 3
+      and fakeSave.party[1].species == "GARDEVOIR"
+      and fakeSave.party[2].species == "LUCARIO" and fakeSave.party[2].tjLoan == true
+      and fakeSave.party[3].species == "OBSTAGOON",
+    "gen12: owned and loaned custom-species Pokemon remain in save.party after save.loading")
+
   local e = ipcErrors(run)
   check(#e == 0, "gen12: no errors: " .. table.concat(e, " | "))
   run.release()
@@ -141,7 +164,6 @@ do
   check(m and m.state == "loaded", "expanded: IPC loaded (" .. tostring(m and m.state) .. ")")
   local n, missing = countRegistered(run)
   check(n == #index, ("expanded: %d/%d registered; missing %s"):format(n, #index, table.concat(missing, ",")))
-  -- 1.1.76: every species has its catalog cry (a derived { base = cryBase })
   local cries = run.loader.content and run.loader.content.cries
   local withCry, noCry = 0, {}
   for _, row in ipairs(index) do
@@ -152,8 +174,6 @@ do
   end
   check(withCry == #index, ("expanded: %d/%d cries; missing %s"):format(withCry, #index,
     table.concat(noCry, ",")))
-  -- 1.1.78: every species whose catalog definition carries `anim` registers it
-  -- with the sheet pointing at IPC's own bundled copy
   local animOk, animWant = 0, 0
   local pokemon = run.loader.content and run.loader.content.pokemon
   for _, row in ipairs(index) do
@@ -165,9 +185,6 @@ do
     end
   end
   check(animWant > 0 and animOk == animWant, ("expanded: %d/%d animations with IPC's sheet"):format(animOk, animWant))
-  -- 1.1.84: the twelve Partner Cup species register with IPC's own party
-  -- icon. Record only: the runtime installs it into
-  -- gen2Icons on game.ready, which this harness does not fire.
   local iconOk, iconWant = 0, 0
   for _, row in ipairs(index) do
     if row.icon then
@@ -183,17 +200,62 @@ do
   run.release()
 end
 
--- 3. Expanded beside the framework, both orders.
-for _, order in ipairs({ { folder(IPC), folder(ES) }, { folder(ES), folder(IPC) } }) do
-  local run = boot(order, "expanded")
+-- 3. Expanded beside the Expanded Species framework, BOTH actual resolved load orders.
+for _, spec in ipairs({
+  { folders = { folder(IPC), folder(ES) }, ids = { "indigo_conference", "expanded_species" } },
+  { folders = { folder(ES), folder(IPC) }, ids = { "expanded_species", "indigo_conference" } },
+}) do
+  local run = boot(spec.folders, "expanded", spec.ids)
   local m = run.mods.indigo_conference
-  check(m and m.state == "loaded", "with framework " .. order[1] .. " first: IPC loaded")
+  local p1, p2 = orderPos(run, spec.ids[1]), orderPos(run, spec.ids[2])
+  check(m and m.state == "loaded", "with framework (" .. spec.ids[1] .. " first): IPC loaded")
+  check(p1 and p2 and p1 < p2,
+    ("with framework (%s first): actual load order %s"):format(
+      spec.ids[1], table.concat(run.loader.order or {}, " -> ")))
   local n, missing = countRegistered(run)
-  check(n == #index, ("with framework %s first: %d/%d; missing %s"):format(order[1], n, #index,
-    table.concat(missing, ",")))
+  check(n == #index, ("with framework (%s first): %d/%d; missing %s"):format(
+    spec.ids[1], n, #index, table.concat(missing, ",")))
   local e = ipcErrors(run)
-  check(#e == 0, "with framework: no errors: " .. table.concat(e, " | "))
+  check(#e == 0, "with framework (" .. spec.ids[1] .. " first): no errors: " .. table.concat(e, " | "))
   run.release()
+end
+
+-- 4. Expanded beside Johto Quest Pack (+ Trainer Journey dependency), BOTH actual load orders.
+local function dirPresent(name)
+  local f = io.open(ROOT .. "/" .. name .. "/manifest.json", "rb")
+  if f then f:close(); return true end
+  return false
+end
+-- Intake (order 108): Johto Quest Pack calls mod.world:overworld() while it
+-- loads (suite_arena.lua:69), and the SDK gives a loading mod no world, so JQP
+-- fails to load here whatever IPC does. Opt in with IPC_JQP_PEER=1 once the
+-- SDK can host it.
+local jqpPeer = os.getenv("IPC_JQP_PEER") == "1"
+if not jqpPeer then print("SKIP JQP peer orders: JQP needs a world at load (set IPC_JQP_PEER=1)") end
+if jqpPeer and dirPresent("Johto-Quest-Pack") and dirPresent("Trainer-Journey") then
+  for _, spec in ipairs({
+    { label = "IPC before JQP",
+      ids = { "trainer_journey", "indigo_conference", "johto_quest_pack" },
+      first = "indigo_conference", second = "johto_quest_pack" },
+    { label = "JQP before IPC",
+      ids = { "trainer_journey", "johto_quest_pack", "indigo_conference" },
+      first = "johto_quest_pack", second = "indigo_conference" },
+  }) do
+    local run = boot({ "Trainer-Journey", "Johto-Quest-Pack", folder(IPC) }, "expanded", spec.ids)
+    local m = run.mods.indigo_conference
+    local jqp = run.mods.johto_quest_pack
+    local p1, p2 = orderPos(run, spec.first), orderPos(run, spec.second)
+    check(m and m.state == "loaded" and jqp and jqp.state == "loaded",
+      spec.label .. ": both IPC and JQP loaded")
+    check(p1 and p2 and p1 < p2,
+      spec.label .. ": actual load order " .. table.concat(run.loader.order or {}, " -> "))
+    local n, missing = countRegistered(run)
+    check(n == #index, ("%s: %d/%d; missing %s"):format(
+      spec.label, n, #index, table.concat(missing, ",")))
+    local e = ipcErrors(run)
+    check(#e == 0, spec.label .. ": no IPC errors: " .. table.concat(e, " | "))
+    run.release()
+  end
 end
 
 print(("%d PASS, %d FAIL"):format(pass, fail))
