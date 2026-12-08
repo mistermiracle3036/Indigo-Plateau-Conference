@@ -5,6 +5,16 @@ Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
 
+## 1.1.108
+
+Private phone test.
+
+- Beating Wallace in a Conference round now counts as beating Hoenn's
+  Champion for every Pokémon in your team. With Kanto Ribbons installed
+  they earn the Hoenn Champion Ribbon; saves made before this build earn
+  it from the next Wallace win.
+
+
 ## 1.1.107
 
 Private phone test: fixes from an outside review.

@@ -43,7 +43,7 @@
 local Runtime = require("src.mods.Runtime")
 
 return function(mod)
-  local VERSION = "1.1.107"
+  local VERSION = "1.1.108"
   local MOD_ID = "indigo_conference"
   local weightedTeams = assert(load(assert(mod:read("weighted_teams.lua")), "IPC teams"))()
   -- 1.1.69: the approved expanded track, the reviewed developer
@@ -3881,6 +3881,41 @@ return function(mod)
     return n > 0
   end
 
+  ----------------------------------------------------------------------
+  -- 1.1.108 (REQUESTS 2359, contract champion-wins-ipc): beating a
+  -- region's Champion in a Conference battle adds 1 to
+  -- mon.championWins[REGION] on every party Pokemon, the same shape as
+  -- conferenceWins above. Unconditional; kanto_ribbons (0.26.5+) reads it
+  -- ungated for the <REGION> Champion Ribbon. Only ever adds. The row's
+  -- names: Steven/Wallace HOENN, Cynthia SINNOH. STEVEN and CYNTHIA are
+  -- devOnly art tests today (one RATICATE), so a devOnly foe writes
+  -- nothing; they count the day they are staged for real. Alder and Iris
+  -- are Unova, not a contract region; Kukui stands as a tier-3 swimmer,
+  -- not as Alola's Champion.
+  ----------------------------------------------------------------------
+  local CHAMPION_REGION = { WALLACE = "HOENN", STEVEN = "HOENN", CYNTHIA = "SINNOH" }
+
+  local function recordChampionWin(foeKey)
+    local region = foeKey and CHAMPION_REGION[foeKey]
+    if not region then return false end
+    local foe = BY_KEY[foeKey]
+    if not foe or foe.devOnly then return false end
+    local save  = mod.game and mod.game.save
+    local party = save and save.party
+    if type(party) ~= "table" then return false end
+    local n = 0
+    for _, mon in ipairs(party) do
+      if type(mon) == "table" then
+        local wins = mon.championWins
+        if type(wins) ~= "table" then wins = {} mon.championWins = wins end
+        wins[region] = (tonumber(wins[region]) or 0) + 1
+        n = n + 1
+      end
+    end
+    probe("CHAMPION %s\n%d mon", region, n)
+    return n > 0
+  end
+
   local function runVenue() return mod.save:get("runVenue", nil) end
   local function setRunVenue(id) mod.save:set("runVenue", id) end
 
@@ -3987,6 +4022,8 @@ return function(mod)
         escortPending = "lose"
         return
       end
+      local okChamp, champErr = pcall(recordChampionWin, spawnedFoeKey)
+      if not okChamp then probe("CHAMPION FAIL\n%s", tostring(champErr)) end
       if spawnedFoeKey == "ROXIE" then
         local wins = defeatedGuests()
         wins.ROXIE = true

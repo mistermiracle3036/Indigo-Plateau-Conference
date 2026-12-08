@@ -324,6 +324,62 @@ if m and m.state == "loaded" then
     "finding 1: Violet title remains recorded after visiting Goldenrod host")
   check(replacement.conferenceWins == nil,
     "finding 1/3: replacement still has no unearned win after host interaction")
+
+  -- 4. REQUESTS 2359 (contract champion-wins-ipc): beating WALLACE in a
+  --    Conference round adds 1 to mon.championWins.HOENN on every party mon;
+  --    a loss and a non-Champion win write nothing; the field survives the
+  --    engine's save round trip. Fails on 1.1.107 (no championWins writer).
+  local Serial = require("src.core.SaveSerializer")
+  for _, mon in ipairs(game.save.party) do mon.championWins = nil end
+  local function stageRound2(draw)
+    run.loader.modSave.indigo_conference = {
+      lastCentre = "BLACKTHORN_POKECENTER_1F",
+      runVenue = "BLACKTHORN_POKECENTER_1F",
+      round = 2,
+      draw = draw,   -- legacy draw: Cups.draw keeps these four keys in order
+    }
+    game.data.gen2Maps.COLOSSEUM.objects = {}
+    game.world = makeWorld(game, "COLOSSEUM", {})
+    Runtime.emit("map.entered", { mapId = "COLOSSEUM", map = game.world.map })
+    local _, mc = countObjectsNamed(game.data.gen2Maps, "COLOSSEUM", "IPC_MC")
+    local _, foe = countObjectsNamed(game.data.gen2Maps, "COLOSSEUM", "IPC_FOE")
+    if mc then
+      Runtime.emit("world.interacted", { mapId = "COLOSSEUM", kind = "none", x = mc.x, y = mc.y })
+    end
+    if foe then Runtime.emit("world.trainer_engaged", { npc = { def = foe } }) end
+    run.loader.modSave.indigo_conference.pending = true
+    return foe
+  end
+
+  -- A loss to WALLACE writes nothing.
+  local foeW = stageRound2("BROCK,WALLACE,MISTY,LANCE")
+  check(foeW ~= nil, "2359: WALLACE spawned for round 2")
+  Runtime.emit("battle.ended", { result = "lose" })
+  check(game.save.party[1].championWins == nil, "2359: a loss to WALLACE writes no championWins")
+
+  -- A win over a non-Champion (BROCK in round 2) writes nothing.
+  stageRound2("MISTY,BROCK,WALLACE,LANCE")
+  Runtime.emit("battle.ended", { result = "win" })
+  check(game.save.party[1].championWins == nil, "2359: beating BROCK writes no championWins")
+
+  -- A win over WALLACE credits every party mon with HOENN = 1.
+  stageRound2("BROCK,WALLACE,MISTY,LANCE")
+  Runtime.emit("battle.ended", { result = "win" })
+  local all = true
+  for _, mon in ipairs(game.save.party) do
+    if not (type(mon.championWins) == "table" and mon.championWins.HOENN == 1) then all = false end
+  end
+  check(all, "2359: beating WALLACE writes championWins.HOENN = 1 on every party mon")
+
+  -- A second WALLACE win adds, never resets.
+  stageRound2("BROCK,WALLACE,MISTY,LANCE")
+  Runtime.emit("battle.ended", { result = "win" })
+  check((game.save.party[1].championWins or {}).HOENN == 2, "2359: a second WALLACE win adds (HOENN = 2)")
+
+  -- Save-and-reload round trip through the engine serializer.
+  local back = Serial.decode(Serial.encode(game.save))
+  check(back and back.party and back.party[3].championWins
+    and back.party[3].championWins.HOENN == 2, "2359: championWins survives the save round trip")
 end
 
 run.release()
