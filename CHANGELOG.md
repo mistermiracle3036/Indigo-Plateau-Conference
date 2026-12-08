@@ -13,6 +13,8 @@ Private phone test.
   Champion for every Pokémon in your team. With Kanto Ribbons installed
   they earn the Hoenn Champion Ribbon; saves made before this build earn
   it from the next Wallace win.
+- Credits: Cilan's walking art is now listed with his credit, and the
+  credits screen uses the shared library's latest version.
 
 
 ## 1.1.107
