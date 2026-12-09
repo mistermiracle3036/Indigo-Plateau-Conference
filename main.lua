@@ -43,7 +43,7 @@
 local Runtime = require("src.mods.Runtime")
 
 return function(mod)
-  local VERSION = "1.1.109"
+  local VERSION = "1.1.110"
   local MOD_ID = "indigo_conference"
   local weightedTeams = assert(load(assert(mod:read("weighted_teams.lua")), "IPC teams"))()
   -- 1.1.69: the approved expanded track, the reviewed developer
@@ -434,7 +434,6 @@ return function(mod)
     WALLY = mod.path .. "/assets/wally_front.png",
     GLORIA = mod.path .. "/assets/gloria_front.png",
     RUIN_MANIAC = mod.path .. "/assets/ruin_maniac_front.png",
-    CHEF = mod.path .. "/assets/chef_front.png",
     VOLKNER = mod.path .. "/assets/volkner_front.png",
     ARMORED_MEWTWO = mod.path .. "/assets/armored_mewtwo_front.png",
     BRENDAN = mod.path .. "/assets/brendan_front.png",
@@ -520,7 +519,6 @@ return function(mod)
     WALLY = true,
     GLORIA = true,
     RUIN_MANIAC = true,
-    CHEF = true,
     VOLKNER = true,
     ARMORED_MEWTWO = true,
     LYRA = true,
@@ -899,7 +897,7 @@ return function(mod)
 
   { key = "RANGER", tier = 1, class = "CAMPER", member = "DEAN",
     sprite = "SPRITE_IPC_RANGER", name = "RANGER",
-    chat = "RANGER: These\nPOKeMON? Wild.\fWe're friends.",
+    chat = "RANGER: These\nPOKéMON? Wild.\fWe're friends.",
     intro = "RANGER: Nature\nlends a hand!",
     win = "They fought for\nme. That's plenty.",
     loss = "Teamwork! Now\nback to the wild.",
@@ -1812,7 +1810,7 @@ return function(mod)
     chat = "KAREN: Win with\nyour favorites.",
     intro = "KAREN: Show me\nwhat you love.",
     win = "You fight like\nyou mean it.",
-    loss = "Try again with\nPOKeMON you love.",
+    loss = "Try again with\nPOKéMON you love.",
     afterWin = "KAREN: My UMBREON\nwants a rematch.",
     afterLoss = "KAREN: Don't sulk.\nIt's unbecoming.",
     party = { { species = "VILEPLUME", delta = -1 },
@@ -2618,7 +2616,19 @@ return function(mod)
     pcall(Runtime.reportError, MOD_ID, ok and msg or tostring(fmt))
   end
 
-  mod.options:define({
+  -- 1.1.110 (REQUESTS 1196): on the public demo cart (marker mod tmc_demo,
+  -- priority -100, so it has loaded before IPC) the developer rows are not
+  -- built and their stored values are ignored. Checked ungated: no
+  -- dependency, no version check. Without the marker nothing changes.
+  local DEMO_CART = mod.find ~= nil and mod.find("tmc_demo") ~= nil
+  local DEV_OPTION_KEYS = { probe_rows = true, dev_guest_strength = true,
+    dev_art_guest = true }
+  local function devOption(key)
+    if DEMO_CART then return nil end
+    return mod.options:get(key)
+  end
+
+  local optionRows = {
     { key = "probe_rows", type = "toggle",
       label = "Diagnostic rows", default = false },
     -- 1.1.69 (2026-10-12): player-facing; picks the Conference's
@@ -2729,7 +2739,15 @@ return function(mod)
                   { "NEW: Grimsley", "GRIMSLEY" }, { "NEW: Marshal", "MARSHAL" },
                   { "Lawrence III", "LAWRENCE" } },
       default = "" },
-  })
+  }
+  if DEMO_CART then
+    local kept = {}
+    for _, row in ipairs(optionRows) do
+      if not DEV_OPTION_KEYS[row.key] then kept[#kept + 1] = row end
+    end
+    optionRows = kept
+  end
+  mod.options:define(optionRows)
 
   ----------------------------------------------------------------------
   -- TEAM SETTING + SHARED SPECIES (1.1.69; contract "Shared Pokemon
@@ -2835,7 +2853,7 @@ return function(mod)
   -- (Loader.lua:1038), so a toggle takes effect in the SAME session on
   -- Gold; and toggling it on a Red boot persists it across relaunches.
   probe = function(fmt, ...)
-    if mod.options:get("probe_rows") ~= true then return end
+    if devOption("probe_rows") ~= true then return end
     errs(fmt, ...)
     -- Mirrored to the log as well. reportError only feeds the in-game
     -- [ERRS] screen, which is the ONLY channel on iOS but cannot be read
@@ -2988,7 +3006,7 @@ return function(mod)
   -- Returning the selected foe only while r == 1 tests the same NPC/battle
   -- path without corrupting tournament save state.
   forcedArtGuest = function()
-    local key = mod.options:get("dev_art_guest")
+    local key = devOption("dev_art_guest")
     -- A custom battle front is optional; walker-only guests use a placeholder.
     if type(key) == "string" and BY_KEY[key] then
       return key
@@ -3003,7 +3021,7 @@ return function(mod)
   -- says so. Normal trainers use their own table on the draw track. Anyone
   -- else (Chef, Armored Mewtwo, art-only guests) keeps their fixed party.
   guestComposition = function(foe, size)
-    local strength = mod.options:get("dev_guest_strength")
+    local strength = devOption("dev_guest_strength")
     if strength ~= "Early" and strength ~= "Middle" then strength = "Full" end
     local dev = DEV_TEAMS[foe.key]
     if dev then
@@ -3022,8 +3040,9 @@ return function(mod)
   end
 
   -- Why a saved card cannot be fought as drawn this boot, or nil. Only an
-  -- expanded card can be blocked: while Gen 1/2 is running (IPC registered
-  -- nothing), or when one of its species failed to register. The card itself
+  -- expanded card can be blocked: while the Gen 1/2 team setting is running
+  -- (the species are registered on both settings since 1.1.105, but the
+  -- expanded draw is not), or when one of its species failed to register. The card itself
   -- is never changed here -- the host offers the reset.
   cardBlocked = function(card)
     if Cups.trackOf(card) ~= "expanded" then return nil end
@@ -3372,9 +3391,14 @@ return function(mod)
         -- MYSTICALMAN picture (2026-11-10: the vanilla
         -- battle portrait, and no copy of it
         -- ships as an asset); eusine_front.png no longer ships.
+        -- 1.1.110 (REQUESTS 1196): the dev-only Chef battles with Crystal's
+        -- own GENTLEMAN picture; chef_front.png was BLOCKED as
+        -- Nintendo-derived (pokered cook.png, mod-scanner 2026-09-15:
+        -- "Reference the ROM's own sprite instead") and no longer ships.
         local romClasses = { DUPLICA = "LASS", SUZIE = "LASS",
           OAK = "POKEMON_PROF", PETREL = "EXECUTIVEM",
-          ROCKET_EXECUTIVE = "EXECUTIVEM", EUSINE = "MYSTICALMAN" }
+          ROCKET_EXECUTIVE = "EXECUTIVEM", EUSINE = "MYSTICALMAN",
+          CHEF = "GENTLEMAN" }
         local romClass = ourBattle and romClasses[spawnedFoeKey]
         if romClass then
           local hud = game and game.data and game.data.gen2MenuGfx

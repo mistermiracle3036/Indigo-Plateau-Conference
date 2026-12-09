@@ -118,7 +118,6 @@ permitted. Direct-use approvals and source-page terms are recorded in
 | Steven | Steven Stone.png (local cleared source; not bundled) | assets/steven.png, assets/steven_front.png | Bani |
 | Bea | `bea.png` | `assets/bea.png`, `assets/bea_front.png` | KIRB/YOSHI |
 | Bill | Bill.png (local cleared source; not bundled) | assets/bill_front.png (battle only since 1.1.96; he walks as Crystal's own Bill) | RoyalGuard |
-| Chef (developer-selector test) | Chef.png (local cleared source; not bundled) | assets/chef.png, assets/chef_front.png | Bani |
 | Duplica (visual substitute) | Lass.png (local cleared source; not bundled) | assets/duplica.png, assets/duplica_front.png | Bani — `Lass` used as a visual substitute, not bespoke Duplica art |
 | Giselle (visual substitute) | White Haired Girl.png (local cleared source; not bundled) | assets/giselle.png, assets/giselle_front.png | Bani — `White Haired Girl` used as a visual substitute, not bespoke Giselle art |
 | Suzie (visual substitute) | Lass (RBY).png (local cleared source; not bundled) | assets/suzie.png, assets/suzie_front.png | Bani — `Lass (RBY)` used as a visual substitute, not bespoke Suzie art |
@@ -180,7 +179,7 @@ A.J. uses a custom battle-and-overworld sheet by TheBrawlUnit under direct
 express approval confirmed by the user. The local source is an exact 2×
 enlargement; only the mechanically converted runtime pair is included because
 separate permission to redistribute the complete source sheet was not stated.
-Larry, Ash, Yellow, Nate, Eusine, Juliana, Leaf, Lear, Lillie, Looker, Chef and
+Larry, Ash, Yellow, Nate, Eusine, Juliana, Leaf, Lear, Lillie, Looker and
 Ranger use battle-and-overworld injector sheets by Bani. Bani expressly
 approved use of their sprites and requested credit in the project's staff
 credits and/or wherever the project is distributed. Bani's `Lass`, `White

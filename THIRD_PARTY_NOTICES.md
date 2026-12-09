@@ -85,7 +85,7 @@ Nemona conversion files are retained unchanged under `docs/sprite-sources/`,
 which is excluded from the distributed archive. A.J.'s
 custom battle and overworld set is by **TheBrawlUnit**, used with direct
 express approval confirmed by the user. Larry, Ash, Yellow, Nate, Eusine,
-Juliana, Leaf, Lear, Lillie, Looker, Chef, Ranger, Santa and Modern Red use battle-and-overworld
+Juliana, Leaf, Lear, Lillie, Looker, Ranger, Santa and Modern Red use battle-and-overworld
 sets by **Bani**. Bani expressly approved use of their sprites and requested
 credit in the project's staff credits and/or wherever the project is
 distributed. Bani's `Lass` sheet is used as a visual substitute for Duplica,
@@ -173,8 +173,9 @@ Executive use ROM Rocket walkers with explicit green/red palettes and the
 ROM male Executive portrait. Duplica/Suzie portraits use ROM Lass; Oak uses
 ROM Professor. These ROM graphics are referenced at runtime, not shipped.
 Historical attribution below does not license or describe these removed
-assets in the current build. The retained Chef custom battle portrait
-remains credited to Bani. Officer Jenny's custom portrait no longer ships
+assets in the current build. Chef's custom battle portrait no longer ships
+(1.1.110: blocked as Nintendo-derived; he battles with the ROM Gentleman
+picture, referenced at runtime). Officer Jenny's custom portrait no longer ships
 (1.1.97: blocked as Nintendo-derived; she is retired from the cups). Generated registry
 credits are to be refreshed by the owning agent AFTER intake registry rebuild.
 

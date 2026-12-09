@@ -5,6 +5,18 @@ Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
 
+## 1.1.110
+
+Private phone test.
+
+- "POKéMON" is now spelled the way the game spells it in two challenger
+  lines (the Ranger's chat and Karen's loss line).
+- The developer-only Chef guest now uses the game's own Gentleman
+  picture; his old custom picture is no longer included.
+- On the public demo cartridge the developer option rows are hidden and
+  have no effect. Nothing changes in the full set.
+
+
 ## 1.1.109
 
 Private phone test.
