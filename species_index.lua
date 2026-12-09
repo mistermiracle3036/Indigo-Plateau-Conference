@@ -43,7 +43,7 @@ return {
   { id = "NINCADA", file = "species/nincada.lua", front = "assets/species/nincada_front.png", back = "assets/species/nincada_back.png", anim = "assets/species/nincada_anim.png", icon = false, normal = true },
   { id = "NINJASK", file = "species/ninjask.lua", front = "assets/species/ninjask_front.png", back = "assets/species/ninjask_back.png", anim = "assets/species/ninjask_anim.png", icon = false, normal = true },
   { id = "NUMEL", file = "species/numel.lua", front = "assets/species/numel_front.png", back = "assets/species/numel_back.png", anim = "assets/species/numel_anim.png", icon = false, normal = true },
-  { id = "OBSTAGOON", file = "species/obstagoon.lua", front = "assets/species/obstagoon_front.png", back = false, anim = false, icon = false, normal = true },
+  { id = "OBSTAGOON", file = "species/obstagoon.lua", front = "assets/species/obstagoon_front.png", back = "assets/species/obstagoon_back.png", anim = false, icon = false, normal = true },
   { id = "PIPLUP", file = "species/piplup.lua", front = "assets/species/piplup_front.png", back = "assets/species/piplup_back.png", anim = false, icon = "assets/species/piplup_icon.png", normal = true },
   { id = "PORYGON_Z", file = "species/porygon-z.lua", front = "assets/species/porygon-z_front.png", back = "assets/species/porygon-z_back.png", anim = "assets/species/porygon-z_anim.png", icon = false, normal = true },
   { id = "RALTS", file = "species/ralts.lua", front = "assets/species/ralts_front.png", back = "assets/species/ralts_back.png", anim = "assets/species/ralts_anim.png", icon = "assets/species/ralts_icon.png", normal = true },

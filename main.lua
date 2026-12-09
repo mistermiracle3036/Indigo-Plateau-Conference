@@ -43,7 +43,7 @@
 local Runtime = require("src.mods.Runtime")
 
 return function(mod)
-  local VERSION = "1.1.108"
+  local VERSION = "1.1.109"
   local MOD_ID = "indigo_conference"
   local weightedTeams = assert(load(assert(mod:read("weighted_teams.lua")), "IPC teams"))()
   -- 1.1.69: the approved expanded track, the reviewed developer
@@ -2768,10 +2768,11 @@ return function(mod)
         local okRow, rowErr = pcall(function()
           local def = assert(load(assert(mod:read(row.file)), row.file)())[1]
           def.spriteFront = mod.assets:path(row.front)
-          -- The runtime requires a back path. Obstagoon's catalog entry has
-          -- none (approved); these species are opponent-only, so a
-          -- back is never drawn, and paths are provider-local -- they do not
-          -- take part in the shared-record comparison.
+          -- The runtime requires a back path. Every catalog entry IPC carries
+          -- has one since 1.1.109 (Obstagoon's back, catalog 2026-12-08.2,
+          -- REQUESTS 2410); the front stays as the fallback for a future
+          -- entry without one. Paths are provider-local -- they do not take
+          -- part in the shared-record comparison.
           def.spriteBack = mod.assets:path(row.back or row.front)
           -- 1.1.78 (catalog 2026-10-14.1): a species whose catalog
           -- definition carries `anim` gets its animation sheet from IPC's own

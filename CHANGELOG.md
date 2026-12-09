@@ -5,6 +5,17 @@ Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
 
+## 1.1.109
+
+Private phone test.
+
+- An Obstagoon on your side of a battle now shows its back, instead of
+  facing you with its front picture.
+- The newer Pokémon's battle and Pokédex pictures are now see-through
+  around the outline, like the game's own, so Ralts and the others no
+  longer sit in a white box.
+
+
 ## 1.1.108
 
 Private phone test.

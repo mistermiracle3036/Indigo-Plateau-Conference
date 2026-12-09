@@ -1,6 +1,6 @@
 {
   "contract": "shared-pokemon-identity",
-  "catalog_revision": "2026-11-28.1",
+  "catalog_revision": "2026-12-08.2",
   "generated_by": "tools/gen_expanded.py",
   "provides": [
     {
@@ -442,7 +442,8 @@
       "definition_sha256": "67fab5d3aecdee54d750a4ee4cd0cf3c3c8fec5d1c55af08be56dde347a62743",
       "credit": "EeVeeEe1999",
       "assets": {
-        "front": "assets/species/obstagoon_front.png"
+        "front": "assets/species/obstagoon_front.png",
+        "back": "assets/species/obstagoon_back.png"
       }
     },
     {
