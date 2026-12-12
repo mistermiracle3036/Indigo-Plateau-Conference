@@ -5,6 +5,23 @@ Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
 
+## 1.1.112
+
+Private phone test.
+
+- A dialogue pass on the challengers. TEAM ROCKET, TEAM MAGMA and the
+  LEAGUE are written the way the game writes them, and the Announcer's
+  finale now shouts "CONGRATULATIONS!".
+- Red now answers the way he does on Mt. Silver: "..." when you chat,
+  win or lose.
+- Roxie's concert at the Sandalwood villa reads in normal sentences,
+  and Roxie calls the band to their places herself.
+- Many challengers have new lines that sound more like them: A.J.,
+  Todd, Seymour, the Ranger, Mandi, Lyra, May, Brendan, Rosa, Mina,
+  Nate, Piers, Ash, Leaf, Looker, Barry, Bill, Agatha, Misty, Fantina,
+  Alder and Firebrand Judy.
+
+
 ## 1.1.111
 
 Private phone test.
