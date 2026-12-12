@@ -5,6 +5,16 @@ Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
 
+## 1.1.111
+
+Private phone test.
+
+- The added Pokémon now use the newest shared species support. It fixes
+  saves in a few rare spots: a Pokémon set aside during a battle goes
+  back to its own PC box slot whenever that slot is free, and gifts,
+  the Day-Care and Egg hatching keep the right details.
+
+
 ## 1.1.110
 
 Private phone test.
