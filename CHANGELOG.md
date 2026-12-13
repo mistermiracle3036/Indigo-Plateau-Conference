@@ -5,6 +5,17 @@ Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
 
+## 1.1.113
+
+Private phone test.
+
+- Route 23, on the way up to the League: a great League cauldron burns
+  on the west lawn as you leave Victory Road, and a relay torch flickers
+  on the approach. They light up as you arrive and follow the time of
+  day. These are test placements; where they finally stand is still
+  being decided. You cannot walk through the cauldron's base.
+
+
 ## 1.1.112
 
 Private phone test.

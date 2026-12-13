@@ -43,7 +43,7 @@
 local Runtime = require("src.mods.Runtime")
 
 return function(mod)
-  local VERSION = "1.1.112"
+  local VERSION = "1.1.113"
   local MOD_ID = "indigo_conference"
   local weightedTeams = assert(load(assert(mod:read("weighted_teams.lua")), "IPC teams"))()
   -- 1.1.69: the approved expanded track, the reviewed developer
@@ -2616,6 +2616,10 @@ return function(mod)
     pcall(Runtime.reportError, MOD_ID, ok and msg or tostring(fmt))
   end
 
+  -- 1.1.113: League props on ROUTE_23 (REQUESTS 2516), test placements.
+  local Props = assert(load(assert(mod:read("props.lua")), "IPC props"))()(
+    mod, function(msg) errs("%s", msg) end)
+
   -- 1.1.110 (REQUESTS 1196): on the public demo cart (marker mod tmc_demo,
   -- priority -100, so it has loaded before IPC) the developer rows are not
   -- built and their stored values are ignored. Checked ungated: no
@@ -4091,6 +4095,9 @@ return function(mod)
     if mapId ~= LOBBY and mapId ~= ARENA then disarmStaleEscort(mapId) end
     local world = mod.world:overworld()
     if not world then return end
+    -- 1.1.113: League props on ROUTE_23 (props.lua; REQUESTS 2516).
+    local okProps, propsErr = pcall(Props.enter, world, mapId)
+    if not okProps then errs("props\n%s", tostring(propsErr)) end
     if mapId == LOBBY then
       -- Her step aside is a RUNTIME movement, so re-entering the lobby puts
       -- her back on her post -- but doorCleared stayed true from the first
