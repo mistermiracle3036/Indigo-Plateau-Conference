@@ -19,6 +19,7 @@ return {
     baseStats = {hp = 80, attack = 135, defense = 130, specialAttack = 95, specialDefense = 90, speed = 70},
     catchRate = 3,
     baseExp = 255,
+    baseExpFull = 270,
     growthRate = "GROWTH_SLOW",
     genderRatio = 255,
     eggGroups = {"EGG_MINERAL", "EGG_MINERAL"},

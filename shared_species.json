@@ -1,6 +1,6 @@
 {
   "contract": "shared-pokemon-identity",
-  "catalog_revision": "2026-12-12.29",
+  "catalog_revision": "2026-12-12.30",
   "generated_by": "tools/gen_expanded.py",
   "provides": [
     {
@@ -253,7 +253,7 @@
     {
       "entry_key": "pokemon:garchomp:default:art:default",
       "registry_id": "GARCHOMP",
-      "definition_sha256": "65e1d49118e38cd902f2cd954020e57d706e111f922e4f9fb51f2cc91f08d24f",
+      "definition_sha256": "0f7088ec397bb209d6731ed2c16be91a97433c2dd37e56ea4420ea37789e5bda",
       "credit": "retro_pokesprites (front), koolboyman (back)",
       "assets": {
         "front": "assets/species/garchomp_front.png",
@@ -417,7 +417,7 @@
     {
       "entry_key": "pokemon:metagross:default:art:default",
       "registry_id": "METAGROSS",
-      "definition_sha256": "609016633b87fd7968d8f0cc08d99aac31ab978069bb2ba6d09902146f394eea",
+      "definition_sha256": "5e38e29e41c7d4ab8177936df624d7afac2fc4963445e525d9018efa7ee59b5c",
       "credit": "RainbowDevs/Prism Team",
       "assets": {
         "front": "assets/species/metagross_front.png",
@@ -491,7 +491,7 @@
     {
       "entry_key": "pokemon:obstagoon:default:art:default",
       "registry_id": "OBSTAGOON",
-      "definition_sha256": "67fab5d3aecdee54d750a4ee4cd0cf3c3c8fec5d1c55af08be56dde347a62743",
+      "definition_sha256": "3e33918be1795fc5526c0f79f3b781efa7d7aef274b02bda18c737f2588bcc06",
       "credit": "EeVeeEe1999",
       "assets": {
         "front": "assets/species/obstagoon_front.png",

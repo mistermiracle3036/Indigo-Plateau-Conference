@@ -5,6 +5,14 @@ Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
 
+## 1.1.115
+
+Private phone test.
+
+- The added Pokemon now give the real amount of experience when you beat
+  them, including the big yields the old engine could not store.
+
+
 ## 1.1.114
 
 Private phone test.

@@ -2,6 +2,7 @@
 -- Dex entry source: OPEN - open, pending developer.
 return { {
   baseExp = 255,
+  baseExpFull = 260,
   baseStats = {attack = 90, defense = 101, hp = 93, specialAttack = 60, specialDefense = 81, speed = 95},
   catchRate = 45,
   cryBase = "RATICATE",
