@@ -5,6 +5,20 @@ Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
 
+## 1.1.114
+
+Private phone test.
+
+- The added Pokemon now use their real game data: base stats, catch
+  rates, experience yields, and the real Erratic and Fluctuating growth
+  curves. A Pokemon you already own keeps its level when its curve
+  changes; only its experience moves up to fit.
+- Their real evolutions work: Piplup can become Prinplup and Empoleon,
+  Wurmple's Cascoon line reaches Dustox, and Nincada leaves a Shedinja.
+- On the Expanded team setting, the challenger BUCK now brings the Baltoy
+  and Claydol he was always meant to have.
+
+
 ## 1.1.113
 
 Private phone test.

@@ -1,6 +1,8 @@
 -- Dex entry source: heartgold.
+-- Level moves: scarlet-violet (PokeAPI), Crystal moves only; REQUESTS 2490.
+-- Dropped level moves absent from Crystal: HAMMER_ARM, SMACK_DOWN, BULLDOZE, ROCK_BLAST, DRILL_RUN, STONE_EDGE, ROCK_WRECKER
 return { {
-  baseExp = 217,
+  baseExp = 241,
   baseStats = {attack = 140, defense = 130, hp = 115, specialAttack = 55, specialDefense = 55, speed = 40},
   catchRate = 30,
   cryBase = "RHYHORN",
@@ -17,7 +19,7 @@ return { {
   growthRate = "GROWTH_SLOW",
   id = "RHYPERIOR",
   items = {},
-  levelMoves = {{level = 1, move = "OUTRAGE"}, {level = 1, move = "TACKLE"}, {level = 1, move = "MUD_SLAP"}, {level = 1, move = "LEER"}, {level = 3, move = "HORN_ATTACK"}, {level = 9, move = "SCARY_FACE"}, {level = 13, move = "MAGNITUDE"}, {level = 17, move = "STOMP"}, {level = 25, move = "ANCIENTPOWER"}, {level = 33, move = "TAKE_DOWN"}, {level = 41, move = "DOUBLE_EDGE"}, {level = 48, move = "EARTHQUAKE"}, {level = 62, move = "MEGAHORN"}, {level = 69, move = "ROCK_SLIDE"}},
+  levelMoves = {{level = 1, move = "TACKLE"}, {level = 1, move = "TAIL_WHIP"}, {level = 15, move = "HORN_ATTACK"}, {level = 20, move = "SCARY_FACE"}, {level = 25, move = "STOMP"}, {level = 40, move = "TAKE_DOWN"}, {level = 47, move = "EARTHQUAKE"}, {level = 61, move = "MEGAHORN"}, {level = 68, move = "HORN_DRILL"}},
   name = "RHYPERIOR",
   palette = {normal = {{214, 107, 25}, {132, 99, 99}}, shiny = {{239, 197, 58}, {156, 156, 132}}},
   slug = "rhyperior",

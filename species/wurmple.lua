@@ -1,4 +1,5 @@
 -- Dex entry source: pearl.
+-- Evolution: level 7; Silcoon or Cascoon by a hidden value fixed at birth (its DVs here) (developer 2026-12-12 (no evolution stand-ins)).
 return { {
   baseExp = 56,
   baseStats = {attack = 45, defense = 35, hp = 45, specialAttack = 20, specialDefense = 30, speed = 20},
@@ -11,9 +12,8 @@ return { {
   eggMoves = {},
   eggSteps = 15,
   entry_key = "pokemon:wurmple:default:art:default",
-  -- DEFERRED EVOLUTION (restore when the target species is added):
-  --   WURMPLE -> CASCOON, official method: level 7, personality-dependent branch
-  evolutions = {{method = "EVOLVE_LEVEL", level = 7, into = "SILCOON"}},
+  evolutions = {{method = "EVOLVE_ES", into = "SILCOON", level = 7}, {method = "EVOLVE_ES", into = "CASCOON", level = 7}},
+  evolutionConditions = {SILCOON = {hiddenHalf = "low"}, CASCOON = {hiddenHalf = "high"}},
   genderRatio = 127,
   growthRate = "GROWTH_MEDIUM_FAST",
   id = "WURMPLE",

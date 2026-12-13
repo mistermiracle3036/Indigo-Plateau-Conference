@@ -1,6 +1,8 @@
 -- Dex entry source: omega-ruby.
+-- Level moves: scarlet-violet (PokeAPI), Crystal moves only; REQUESTS 2490.
+-- Dropped level moves absent from Crystal: ASTONISH, MAGICAL_LEAF, POWER_GEM, PHANTOM_FORCE, MYSTICAL_FIRE
 return { {
-  baseExp = 187,
+  baseExp = 173,
   baseStats = {attack = 60, defense = 60, hp = 60, specialAttack = 105, specialDefense = 105, speed = 105},
   catchRate = 45,
   cryBase = "MISDREAVUS",
@@ -17,7 +19,7 @@ return { {
   growthRate = "GROWTH_FAST",
   id = "MISMAGIUS",
   items = {},
-  levelMoves = {{level = 1, move = "SHADOW_BALL"}, {level = 1, move = "FLAMETHROWER"}, {level = 1, move = "GROWL"}, {level = 1, move = "TELEPORT"}, {level = 1, move = "CONFUSION"}},
+  levelMoves = {{level = 1, move = "GROWL"}, {level = 1, move = "SPITE"}},
   name = "MISMAGIUS",
   palette = {normal = {{230, 41, 140}, {66, 49, 99}}, shiny = {{222, 197, 58}, {132, 132, 41}}},
   slug = "mismagius",

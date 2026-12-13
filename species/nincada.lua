@@ -9,6 +9,8 @@
 -- Shared icon proposal: ICON_BUG; cryBase proposal: PARAS; developer veto applies.
 -- Dex source game: firered.
 -- dex is a National Dex reference/order hint; Expanded Species assigns runtime numbers; no index assigned here.
+-- Evolution: level 20 into Ninjask; Shedinja appears with a free party slot and a Poke Ball in the bag (developer 2026-12-12 (no evolution stand-ins)).
+-- growthRate GROWTH_ERRATIC is the real curve (was the stand-in GROWTH_FAST). The Expanded Species runtime registers it; REQUESTS 2490.
 return {
   {
     id = "NINCADA",
@@ -19,7 +21,7 @@ return {
     baseStats = {hp = 31, attack = 45, defense = 90, specialAttack = 30, specialDefense = 30, speed = 40},
     catchRate = 255,
     baseExp = 53,
-    growthRate = "GROWTH_FAST",
+    growthRate = "GROWTH_ERRATIC",
     genderRatio = 127,
     eggGroups = {"EGG_BUG", "EGG_BUG"},
     eggGroupsRaw = 51,
@@ -27,9 +29,8 @@ return {
     levelMoves = {{level = 1, move = "SAND_ATTACK"}, {level = 1, move = "SCRATCH"}, {level = 5, move = "HARDEN"}, {level = 10, move = "FALSE_SWIPE"}, {level = 15, move = "MUD_SLAP"}, {level = 21, move = "ABSORB"}, {level = 25, move = "METAL_CLAW"}, {level = 30, move = "FURY_SWIPES"}, {level = 35, move = "MIND_READER"}, {level = 40, move = "DIG"}},
     tmhm = {"LEECH_LIFE", "SUNNY_DAY", "SHADOW_BALL", "SPITE", "SOLARBEAM", "GIGA_DRAIN", "HIDDEN_POWER", "CUT", "SNORE", "FALSE_SWIPE", "FRUSTRATION", "RETURN", "DOUBLE_TEAM", "PROTECT", "SLEEP_TALK", "SUBSTITUTE", "SWAGGER", "TOXIC", "REST", "SANDSTORM", "ENDURE", "DIG"},
     eggMoves = {"ENDURE", "GUST", "FLAIL"},
-    -- DEFERRED EVOLUTION (restore when the target species is added):
-    --   NINCADA -> SHEDINJA, official method: Nincada evolves at level 20 with an empty party slot and a spare Poke Ball (generation-dependent details)
     evolutions = {{method = "EVOLVE_LEVEL", into = "NINJASK", level = 20}},
+    evolutionShed = {into = "SHEDINJA", when = "NINJASK", ball = "POKE_BALL"},
     items = {},
     cryBase = "PARAS",
     anim = {tiles = 7, play = {{1, 8}, {2, 8}, {1, 8}, {2, 6}, {1, 6}, {3, 8}, {0, 8}, {3, 8}}, idle = {{254, 3}, {3, 6}, {0, 6}, {253, 1}}},

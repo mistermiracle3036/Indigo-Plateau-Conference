@@ -1,6 +1,5 @@
 -- Source: official-stats
 -- Erratic growth -> GROWTH_FAST, approved batch1 substitute (600,000 vs 800,000 total EXP at level 100)
--- EVOLUTION SUBSTITUTE: Feebas -> Milotic officially levels up with Beauty >=170 (Gen III-IV/ORAS) or trades holding Prism Scale (Gen V+); proposed EVOLVE_TRADE with DRAGON_SCALE preserves the official trade-with-held-scale trigger using a Gen2 evolution item; developer review
 -- FEWER THAN FOUR distinct level moves after filtering: 3; left faithful, no padding
 -- Dropped tmhm moves absent from Crystal moveOrder: DRAGONPULSE, HAIL, FACADE, ROUND, CONFIDE, DIVE, SCALD, WATERPULSE, MUDSHOT, MUDDYWATER, SCALESHOT, BRINE
 -- Dropped egg moves absent from Crystal moveOrder: MUDSPORT, TICKLE, BRINE, DRAGONPULSE, CAPTIVATE
@@ -9,6 +8,8 @@
 -- Shared icon proposal: ICON_FISH; cryBase proposal: MAGIKARP; developer veto applies.
 -- Dex source game: heartgold.
 -- dex is a National Dex reference/order hint; Expanded Species assigns runtime numbers; no index assigned here.
+-- Evolution: trade holding a Prism Scale (Modern Battles' item table) (developer 2026-12-12 (no evolution stand-ins)).
+-- growthRate GROWTH_ERRATIC is the real curve (was the stand-in GROWTH_FAST). The Expanded Species runtime registers it; REQUESTS 2490.
 return {
   {
     id = "FEEBAS",
@@ -19,7 +20,7 @@ return {
     baseStats = {hp = 20, attack = 15, defense = 20, specialAttack = 10, specialDefense = 55, speed = 80},
     catchRate = 255,
     baseExp = 40,
-    growthRate = "GROWTH_FAST",
+    growthRate = "GROWTH_ERRATIC",
     genderRatio = 127,
     eggGroups = {"EGG_WATER_1", "EGG_DRAGON"},
     eggGroupsRaw = 46,
@@ -27,7 +28,7 @@ return {
     levelMoves = {{level = 1, move = "SPLASH"}, {level = 15, move = "TACKLE"}, {level = 25, move = "FLAIL"}},
     tmhm = {"BLIZZARD", "ICE_BEAM", "ICY_WIND", "HIDDEN_POWER", "SNORE", "FRUSTRATION", "RETURN", "ATTRACT", "DOUBLE_TEAM", "PROTECT", "SLEEP_TALK", "SUBSTITUTE", "SWAGGER", "TOXIC", "LIGHT_SCREEN", "REST", "IRON_TAIL", "SURF", "WATERFALL", "RAIN_DANCE", "ENDURE", "SWIFT", "WHIRLPOOL"},
     eggMoves = {"MIRROR_COAT", "DRAGONBREATH", "HYPNOSIS", "CONFUSE_RAY", "MIST", "HAZE", "IRON_TAIL"},
-    evolutions = {{method = "EVOLVE_TRADE", into = "MILOTIC", item = "DRAGON_SCALE"}},
+    evolutions = {},
     items = {},
     cryBase = "MAGIKARP",
     palette = {normal = {{96, 152, 248}, {176, 144, 64}}, shiny = {{120, 136, 192}, {136, 56, 248}}},

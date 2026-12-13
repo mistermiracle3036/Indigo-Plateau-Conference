@@ -137,6 +137,9 @@ do
       { species = "GARDEVOIR", level = 36, hp = 90 },
       { species = "LUCARIO", level = 32, hp = 80, tjLoan = true },
       { species = "OBSTAGOON", level = 40, hp = 110 },
+      -- 1.1.114: saved under the old stand-in curve (Medium Fast, 30^3);
+      -- Milotic is Erratic since catalog 2026-12-12 / runtime 0.10.2.
+      { species = "MILOTIC", level = 30, experience = 27000, hp = 95 },
     },
     boxes = {},
     modData = {},
@@ -146,7 +149,14 @@ do
   Runtime.emit("game.ready", { game = fakeGame })
   Runtime.emit("save.loading", { raw = fakeSave })
   for _, mon in ipairs(fakeSave.party) do Mon.syncIdentity(mon, run.data) end
-  check(#fakeSave.party == 3
+  -- Erratic(30) = 30^3 * (100 - 30) / 50 = 37,800: the level stays 30 and the
+  -- experience rises to the new curve's floor (runtime 0.10.2, REQUESTS 2482).
+  local milo = fakeSave.party[4]
+  check(milo and milo.species == "MILOTIC" and milo.level == 30 and milo.experience == 37800
+      and milo.hp == 95,
+    ("gen12: saved Milotic keeps level 30 on the Erratic curve (level %s, exp %s)")
+      :format(tostring(milo and milo.level), tostring(milo and milo.experience)))
+  check(#fakeSave.party == 4
       and fakeSave.party[1].species == "GARDEVOIR"
       and fakeSave.party[2].species == "LUCARIO" and fakeSave.party[2].tjLoan == true
       and fakeSave.party[3].species == "OBSTAGOON",

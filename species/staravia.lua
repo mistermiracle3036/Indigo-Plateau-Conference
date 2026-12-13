@@ -1,4 +1,6 @@
 -- Dex entry source: heartgold.
+-- Level moves: scarlet-violet (PokeAPI), Crystal moves only; REQUESTS 2490.
+-- Dropped level moves absent from Crystal: ENDEAVOR, AERIAL_ACE, BRAVE_BIRD, FINAL_GAMBIT
 return { {
   baseExp = 119,
   baseStats = {attack = 75, defense = 50, hp = 55, specialAttack = 40, specialDefense = 40, speed = 80},
@@ -17,7 +19,7 @@ return { {
   iconFallback = "PIDGEY",
   id = "STARAVIA",
   items = {},
-  levelMoves = {{level = 1, move = "TACKLE"}, {level = 1, move = "GROWL"}, {level = 1, move = "QUICK_ATTACK"}, {level = 5, move = "QUICK_ATTACK"}, {level = 9, move = "WING_ATTACK"}, {level = 13, move = "DOUBLE_TEAM"}, {level = 23, move = "WHIRLWIND"}, {level = 33, move = "TAKE_DOWN"}, {level = 38, move = "AGILITY"}},
+  levelMoves = {{level = 1, move = "TACKLE"}, {level = 1, move = "GROWL"}, {level = 1, move = "QUICK_ATTACK"}, {level = 9, move = "WING_ATTACK"}, {level = 13, move = "DOUBLE_TEAM"}, {level = 23, move = "WHIRLWIND"}, {level = 33, move = "TAKE_DOWN"}, {level = 38, move = "AGILITY"}},
   name = "STARAVIA",
   palette = {normal = {{255, 146, 41}, {123, 115, 90}}, shiny = {{240, 176, 56}, {144, 104, 80}}},
   slug = "staravia",

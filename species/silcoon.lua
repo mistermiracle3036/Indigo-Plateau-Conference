@@ -1,4 +1,6 @@
 -- Dex entry source: heartgold.
+-- Level moves: brilliant-diamond-shining-pearl (PokeAPI), Crystal moves only; REQUESTS 2490.
+-- Dropped level moves absent from Crystal: none
 return { {
   baseExp = 72,
   baseStats = {attack = 35, defense = 55, hp = 50, specialAttack = 25, specialDefense = 25, speed = 15},
@@ -16,7 +18,7 @@ return { {
   growthRate = "GROWTH_MEDIUM_FAST",
   id = "SILCOON",
   items = {},
-  levelMoves = {{level = 1, move = "HARDEN"}, {level = 1, move = "HARDEN"}},
+  levelMoves = {{level = 1, move = "HARDEN"}},
   name = "SILCOON",
   anim = {tiles = 7, play = {{0, 4}, {1, 6}, {2, 8}, {1, 8}, {2, 8}, {1, 8}, {0, 12}, {1, 12}}, idle = {{254, 3}, {3, 6}, {0, 6}, {253, 1}}},
   palette = {normal = {{132, 132, 165}, {206, 66, 41}}, shiny = {{222, 156, 0}, {16, 82, 197}}},

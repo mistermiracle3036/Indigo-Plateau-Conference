@@ -1,4 +1,6 @@
 -- Dex entry source: black.
+-- Level moves: scarlet-violet (PokeAPI), Crystal moves only; REQUESTS 2490.
+-- Dropped level moves absent from Crystal: ERUPTION, BULLDOZE, INCINERATE, LAVA_PLUME, EARTH_POWER, YAWN
 return { {
   baseExp = 161,
   baseStats = {attack = 100, defense = 70, hp = 70, specialAttack = 105, specialDefense = 75, speed = 40},
@@ -16,7 +18,7 @@ return { {
   growthRate = "GROWTH_MEDIUM_FAST",
   id = "CAMERUPT",
   items = {},
-  levelMoves = {{level = 1, move = "ROCK_SLIDE"}, {level = 1, move = "ROCK_SLIDE"}, {level = 1, move = "FISSURE"}, {level = 1, move = "GROWL"}, {level = 1, move = "TACKLE"}, {level = 1, move = "EMBER"}, {level = 1, move = "FOCUS_ENERGY"}, {level = 8, move = "EMBER"}, {level = 8, move = "FOCUS_ENERGY"}, {level = 12, move = "MAGNITUDE"}, {level = 19, move = "AMNESIA"}, {level = 29, move = "CURSE"}, {level = 31, move = "TAKE_DOWN"}, {level = 46, move = "EARTHQUAKE"}, {level = 59, move = "FISSURE"}},
+  levelMoves = {{level = 1, move = "ROCK_SLIDE"}, {level = 1, move = "TACKLE"}, {level = 1, move = "GROWL"}, {level = 1, move = "EMBER"}, {level = 1, move = "FISSURE"}, {level = 1, move = "FOCUS_ENERGY"}, {level = 19, move = "AMNESIA"}, {level = 29, move = "CURSE"}, {level = 31, move = "TAKE_DOWN"}, {level = 46, move = "EARTHQUAKE"}},
   name = "CAMERUPT",
   anim = {tiles = 7, play = {{1, 10}, {2, 16}, {3, 14}, {2, 18}, {4, 8}, {0, 8}, {4, 8}}, idle = {{4, 10}}},
   palette = {normal = {{189, 173, 74}, {239, 58, 0}}, shiny = {{206, 123, 58}, {82, 58, 115}}},

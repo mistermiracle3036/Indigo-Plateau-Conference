@@ -13,6 +13,7 @@
 -- Shared icon proposal: ICON_BUG; cryBase proposal: PARAS; developer veto applies.
 -- Dex source game: black.
 -- dex is a National Dex reference/order hint; Expanded Species assigns runtime numbers; no index assigned here.
+-- growthRate GROWTH_ERRATIC is the real curve (was the stand-in GROWTH_FAST). The Expanded Species runtime registers it; REQUESTS 2490.
 return {
   {
     id = "NINJASK",
@@ -23,7 +24,7 @@ return {
     baseStats = {hp = 61, attack = 90, defense = 45, specialAttack = 50, specialDefense = 50, speed = 160},
     catchRate = 120,
     baseExp = 160,
-    growthRate = "GROWTH_FAST",
+    growthRate = "GROWTH_ERRATIC",
     genderRatio = 127,
     eggGroups = {"EGG_BUG", "EGG_BUG"},
     eggGroupsRaw = 51,

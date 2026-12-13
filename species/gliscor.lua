@@ -1,6 +1,8 @@
 -- Dex entry source: diamond.
+-- Level moves: scarlet-violet (PokeAPI), Crystal moves only; REQUESTS 2490.
+-- Dropped level moves absent from Crystal: POISON_JAB, THUNDER_FANG, ICE_FANG, FIRE_FANG, KNOCK_OFF, ACROBATICS, NIGHT_SLASH, U_TURN, X_SCISSOR
 return { {
-  baseExp = 192,
+  baseExp = 179,
   baseStats = {attack = 95, defense = 125, hp = 75, specialAttack = 45, specialDefense = 75, speed = 95},
   catchRate = 30,
   cryBase = "GLIGAR",
@@ -17,7 +19,7 @@ return { {
   growthRate = "GROWTH_MEDIUM_SLOW",
   id = "GLISCOR",
   items = {},
-  levelMoves = {{level = 4, move = "MUD_SLAP"}, {level = 7, move = "DEFENSE_CURL"}, {level = 10, move = "QUICK_ATTACK"}, {level = 13, move = "WING_ATTACK"}, {level = 27, move = "SLASH"}, {level = 35, move = "SCREECH"}, {level = 50, move = "SWORDS_DANCE"}},
+  levelMoves = {{level = 1, move = "SAND_ATTACK"}, {level = 1, move = "HARDEN"}, {level = 13, move = "QUICK_ATTACK"}, {level = 16, move = "FURY_CUTTER"}, {level = 35, move = "SCREECH"}, {level = 45, move = "CRABHAMMER"}, {level = 50, move = "SWORDS_DANCE"}},
   name = "GLISCOR",
   palette = {normal = {{148, 74, 222}, {140, 16, 16}}, shiny = {{82, 123, 230}, {115, 90, 0}}},
   slug = "gliscor",

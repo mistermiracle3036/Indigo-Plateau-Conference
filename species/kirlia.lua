@@ -1,4 +1,6 @@
 -- Dex entry source: diamond.
+-- Level moves: scarlet-violet (PokeAPI), Crystal moves only; REQUESTS 2490.
+-- Dropped level moves absent from Crystal: DISARMING_VOICE, DRAINING_KISS, LIFE_DEW, CALM_MIND, HEAL_PULSE
 return { {
   baseExp = 97,
   baseStats = {attack = 35, defense = 35, hp = 38, specialAttack = 65, specialDefense = 55, speed = 50},
@@ -19,12 +21,12 @@ return { {
   iconFallback = "ABRA",
   id = "KIRLIA",
   items = {},
-  levelMoves = {{level = 1, move = "GROWL"}, {level = 1, move = "DOUBLE_TEAM"}, {level = 1, move = "CONFUSION"}, {level = 9, move = "HYPNOSIS"}, {level = 15, move = "TELEPORT"}, {level = 18, move = "PSYBEAM"}, {level = 28, move = "CHARM"}, {level = 38, move = "PSYCHIC_M"}, {level = 48, move = "DREAM_EATER"}, {level = 53, move = "FUTURE_SIGHT"}},
+  levelMoves = {{level = 1, move = "GROWL"}, {level = 1, move = "CONFUSION"}, {level = 1, move = "DOUBLE_TEAM"}, {level = 9, move = "HYPNOSIS"}, {level = 15, move = "TELEPORT"}, {level = 18, move = "PSYBEAM"}, {level = 28, move = "CHARM"}, {level = 38, move = "PSYCHIC_M"}, {level = 48, move = "DREAM_EATER"}, {level = 53, move = "FUTURE_SIGHT"}},
   name = "KIRLIA",
   anim = {tiles = 7, play = {{1, 12}, {254, 3}, {2, 8}, {3, 8}, {253, 2}}, idle = {{4, 6}, {0, 6}, {4, 6}}},
   palette = {normal = {{74, 214, 82}, {197, 49, 33}}, shiny = {{74, 181, 222}, {206, 115, 33}}},
   slug = "kirlia",
   source = "official-stats",
   tmhm = {"THIEF", "THUNDERBOLT", "THUNDERPUNCH", "THUNDER_WAVE", "FIRE_PUNCH", "SUNNY_DAY", "SHADOW_BALL", "ICE_PUNCH", "ICY_WIND", "HIDDEN_POWER", "SNORE", "FRUSTRATION", "RETURN", "ATTRACT", "DOUBLE_TEAM", "PAIN_SPLIT", "PROTECT", "PSYCH_UP", "SAFEGUARD", "SLEEP_TALK", "SUBSTITUTE", "SWAGGER", "TOXIC", "DREAM_EATER", "PSYCHIC_M", "LIGHT_SCREEN", "REFLECT", "REST", "RAIN_DANCE", "ENDURE", "MEGA_KICK", "BODY_SLAM", "MEGA_PUNCH", "SWIFT", "FUTURE_SIGHT", "CHARM", "ENCORE"},
-  types = {"PSYCHIC_TYPE"},
+  types = {"PSYCHIC_TYPE", "FAIRY"},
 } }

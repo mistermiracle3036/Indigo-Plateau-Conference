@@ -1,12 +1,13 @@
 -- Source: polished-crystal data/pokemon/base_stats/clodsire.asm@8f3c7e9651e988d876e32a4c7ad9ef1bb76702a8
 -- Dropped unsupported pinned held item CHESTO_BERRY; no renamed substitute
 -- Dex uses pinned Polished Crystal adaptation permitted by order; not claimed verbatim official-game prose
--- Dropped level moves absent from Crystal moveOrder: POISON_JAB, TOXIC_SPIKES, GUNK_SHOT
 -- Dropped tmhm moves absent from Crystal moveOrder: HAIL, VENOSHOCK, BULLDOZE, FACADE, FOCUS_BLAST, POISON_JAB, GIGA_IMPACT, STONE_EDGE, AQUA_TAIL, EARTH_POWER
 -- Art credit (catalog verbatim): Nuuk
 -- Shared icon proposal: ICON_MONSTER; cryBase proposal: WOOPER; developer veto applies.
 -- Dex source game: Scarlet (Polished Crystal adaptation).
 -- dex is a National Dex reference/order hint; Expanded Species assigns runtime numbers; no index assigned here.
+-- Level moves: scarlet-violet (PokeAPI), Crystal moves only; REQUESTS 2490.
+-- Dropped level moves absent from Crystal: TOXIC_SPIKES, MUD_SHOT, POISON_TAIL, YAWN, POISON_JAB, SLUDGE_WAVE
 return {
   {
     id = "CLODSIRE",
@@ -16,13 +17,13 @@ return {
     types = {"POISON", "GROUND"},
     baseStats = {hp = 130, attack = 75, defense = 60, specialAttack = 45, specialDefense = 100, speed = 20},
     catchRate = 90,
-    baseExp = 137,
+    baseExp = 151,
     growthRate = "GROWTH_MEDIUM_FAST",
     genderRatio = 127,
     eggGroups = {"EGG_WATER_1", "EGG_GROUND"},
     eggGroupsRaw = 37,
     eggSteps = 20,
-    levelMoves = {{level = 1, move = "MEGAHORN"}, {level = 1, move = "MUD_SLAP"}, {level = 1, move = "LEER"}, {level = 5, move = "TACKLE"}, {level = 9, move = "POISON_STING"}, {level = 15, move = "HEADBUTT"}, {level = 19, move = "RECOVER"}, {level = 24, move = "AMNESIA"}, {level = 31, move = "BELLY_DRUM"}, {level = 36, move = "EARTHQUAKE"}},
+    levelMoves = {{level = 1, move = "AMNESIA"}, {level = 1, move = "TAIL_WHIP"}, {level = 1, move = "POISON_STING"}, {level = 16, move = "SLAM"}, {level = 36, move = "MEGAHORN"}, {level = 40, move = "TOXIC"}, {level = 48, move = "EARTHQUAKE"}},
     tmhm = {"DYNAMICPUNCH", "CURSE", "TOXIC", "HIDDEN_POWER", "ICE_BEAM", "BLIZZARD", "HYPER_BEAM", "PROTECT", "SAFEGUARD", "IRON_TAIL", "EARTHQUAKE", "RETURN", "DIG", "ROCK_SMASH", "DOUBLE_TEAM", "SLUDGE_BOMB", "SANDSTORM", "SUBSTITUTE", "REST", "ATTRACT", "THIEF", "ROCK_SLIDE", "FLASH", "SURF", "STRENGTH", "BODY_SLAM", "COUNTER", "DEFENSE_CURL", "DOUBLE_EDGE", "ENDURE", "HEADBUTT", "ICE_PUNCH", "ICY_WIND", "ROLLOUT", "SEISMIC_TOSS", "SLEEP_TALK", "SWAGGER"},
     eggMoves = {"COUNTER", "DOUBLE_KICK", "ENCORE", "RECOVER", "BODY_SLAM", "ANCIENTPOWER", "SAFEGUARD"},
     evolutions = {},

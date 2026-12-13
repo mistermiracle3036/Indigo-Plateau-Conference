@@ -1,7 +1,6 @@
 -- Source: official-stats
 -- PBS evolution level 0 for POISONSTING -> level 1 (Gen2 schema minimum)
 -- PBS WildItemUncommon=POISONBARB omitted: no corresponding Gen2 row slot
--- EVOLUTION SUBSTITUTE: Roselia -> Roserade officially uses Shiny Stone; proposed SUN_STONE as supported light-associated stone; developer review
 -- Duplicate level 1 POISON_STING entry removed after minimum-level normalization; distinct learned levels retained
 -- Dropped level moves absent from Crystal moveOrder: WORRYSEED, MAGICALLEAF, TOXICSPIKES, PETALBLIZZARD, AROMATHERAPY, INGRAIN
 -- Dropped tmhm moves absent from Crystal moveOrder: DAZZLINGGLEAM, ENERGYBALL, SEEDBOMB, GRASSKNOT, WORRYSEED, UPROAR, FACADE, COVET, ROUND, CONFIDE, NATUREPOWER, POISONJAB, VENOSHOCK, MAGICALLEAF, GRASSYGLIDE, LEAFSTORM, BULLETSEED, WEATHERBALL, POWERWHIP, TOXICSPIKES
@@ -11,6 +10,7 @@
 -- Shared icon proposal: ICON_ODDISH; cryBase proposal: BELLSPROUT; developer veto applies.
 -- Dex source game: diamond.
 -- dex is a National Dex reference/order hint; Expanded Species assigns runtime numbers; no index assigned here.
+-- Evolution: Shiny Stone (Modern Battles' item table) (developer 2026-12-12 (no evolution stand-ins)).
 return {
   {
     id = "ROSELIA",
@@ -29,7 +29,7 @@ return {
     levelMoves = {{level = 1, move = "POISON_STING"}, {level = 1, move = "ABSORB"}, {level = 1, move = "GROWTH"}, {level = 1, move = "STUN_SPORE"}, {level = 5, move = "MEGA_DRAIN"}, {level = 10, move = "LEECH_SEED"}, {level = 25, move = "SWEET_SCENT"}, {level = 30, move = "GIGA_DRAIN"}, {level = 35, move = "SYNTHESIS"}, {level = 40, move = "TOXIC"}, {level = 60, move = "PETAL_DANCE"}},
     tmhm = {"SUNNY_DAY", "SHADOW_BALL", "SOLARBEAM", "GIGA_DRAIN", "SYNTHESIS", "HIDDEN_POWER", "CUT", "SNORE", "FRUSTRATION", "RETURN", "ATTRACT", "DOUBLE_TEAM", "PROTECT", "PSYCH_UP", "SLEEP_TALK", "SUBSTITUTE", "SWAGGER", "SWORDS_DANCE", "SLUDGE_BOMB", "TOXIC", "REST", "RAIN_DANCE", "ENDURE", "BODY_SLAM", "SWIFT", "SPIKES", "PIN_MISSILE"},
     eggMoves = {"SPIKES", "SYNTHESIS", "PIN_MISSILE", "COTTON_SPORE", "SLEEP_POWDER", "RAZOR_LEAF", "MIND_READER", "GIGA_DRAIN"},
-    evolutions = {{method = "EVOLVE_ITEM", into = "ROSERADE", item = "SUN_STONE"}},
+    evolutions = {},
     items = {},
     cryBase = "BELLSPROUT",
     anim = {tiles = 7, play = {{1, 4}, {2, 18}, {3, 8}, {4, 4}}, idle = {{1, 22}}},

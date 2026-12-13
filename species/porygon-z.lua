@@ -1,6 +1,8 @@
 -- Dex entry source: black.
+-- Level moves: scarlet-violet (PokeAPI), Crystal moves only; REQUESTS 2490.
+-- Dropped level moves absent from Crystal: NASTY_PLOT, MAGNET_RISE, RECYCLE, TRICK_ROOM, DISCHARGE
 return { {
-  baseExp = 185,
+  baseExp = 241,
   baseStats = {attack = 80, defense = 70, hp = 85, specialAttack = 135, specialDefense = 75, speed = 90},
   catchRate = 30,
   cryBase = "PORYGON2",
@@ -16,7 +18,7 @@ return { {
   growthRate = "GROWTH_MEDIUM_FAST",
   id = "PORYGON_Z",
   items = {},
-  levelMoves = {{level = 1, move = "TACKLE"}, {level = 1, move = "CONVERSION"}, {level = 7, move = "PSYBEAM"}, {level = 12, move = "AGILITY"}, {level = 18, move = "RECOVER"}, {level = 23, move = "GROWTH"}, {level = 29, move = "AURORA_BEAM"}, {level = 34, move = "PAIN_SPLIT"}, {level = 40, move = "BARRIER"}, {level = 45, move = "THUNDERBOLT"}, {level = 50, move = "TRI_ATTACK"}, {level = 56, move = "MIRROR_COAT"}, {level = 62, move = "ZAP_CANNON"}, {level = 67, move = "HYPER_BEAM"}},
+  levelMoves = {{level = 1, move = "CONVERSION"}, {level = 1, move = "DEFENSE_CURL"}, {level = 1, move = "TACKLE"}, {level = 15, move = "THUNDERSHOCK"}, {level = 20, move = "PSYBEAM"}, {level = 25, move = "CONVERSION2"}, {level = 30, move = "AGILITY"}, {level = 35, move = "RECOVER"}, {level = 45, move = "TRI_ATTACK"}, {level = 50, move = "DOUBLE_EDGE"}, {level = 55, move = "LOCK_ON"}, {level = 60, move = "ZAP_CANNON"}, {level = 65, move = "HYPER_BEAM"}},
   name = "PORYGON-Z",
   anim = {tiles = 7, play = {{1, 16}, {2, 6}, {0, 6}, {2, 6}, {254, 3}, {3, 4}, {0, 4}, {253, 5}, {3, 6}, {0, 6}, {3, 6}}, idle = {{3, 8}}},
   palette = {normal = {{206, 74, 82}, {82, 99, 197}}, shiny = {{66, 90, 189}, {165, 156, 197}}},

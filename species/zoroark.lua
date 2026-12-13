@@ -1,4 +1,6 @@
 -- Dex entry source: black-2.
+-- Level moves: scarlet-violet (PokeAPI), Crystal moves only; REQUESTS 2490.
+-- Dropped level moves absent from Crystal: NIGHT_SLASH, TORMENT, U_TURN, HONE_CLAWS, TAUNT, KNOCK_OFF, FAKE_TEARS, IMPRISON, NIGHT_DAZE, NASTY_PLOT, FOUL_PLAY
 return { {
   baseExp = 179,
   baseStats = {attack = 105, defense = 60, hp = 60, specialAttack = 120, specialDefense = 60, speed = 105},
@@ -16,7 +18,7 @@ return { {
   growthRate = "GROWTH_MEDIUM_SLOW",
   id = "ZOROARK",
   items = {},
-  levelMoves = {{level = 1, move = "SCRATCH"}, {level = 1, move = "LEER"}, {level = 12, move = "FURY_SWIPES"}, {level = 16, move = "SCARY_FACE"}, {level = 34, move = "AGILITY"}},
+  levelMoves = {{level = 1, move = "SCRATCH"}, {level = 1, move = "LEER"}, {level = 12, move = "FURY_SWIPES"}, {level = 34, move = "AGILITY"}},
   name = "ZOROARK",
   palette = {normal = {{98, 98, 106}, {172, 16, 65}}, shiny = {{119, 103, 103}, {103, 95, 231}}},
   slug = "zoroark",

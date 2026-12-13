@@ -1,6 +1,8 @@
 -- Dex entry source: heartgold.
+-- Level moves: scarlet-violet (PokeAPI), Crystal moves only; REQUESTS 2490.
+-- Dropped level moves absent from Crystal: CHARGE, SHOCK_WAVE, DISCHARGE, GIGA_IMPACT
 return { {
-  baseExp = 199,
+  baseExp = 243,
   baseStats = {attack = 123, defense = 67, hp = 75, specialAttack = 95, specialDefense = 85, speed = 95},
   catchRate = 30,
   cryBase = "ELECTABUZZ",
@@ -16,7 +18,7 @@ return { {
   growthRate = "GROWTH_MEDIUM_FAST",
   id = "ELECTIVIRE",
   items = {},
-  levelMoves = {{level = 1, move = "FIRE_PUNCH"}, {level = 1, move = "QUICK_ATTACK"}, {level = 1, move = "LEER"}, {level = 5, move = "THUNDERSHOCK"}, {level = 8, move = "LOW_KICK"}, {level = 12, move = "SWIFT"}, {level = 19, move = "THUNDER_WAVE"}, {level = 22, move = "KARATE_CHOP"}, {level = 26, move = "LIGHT_SCREEN"}, {level = 29, move = "THUNDERPUNCH"}, {level = 36, move = "SCREECH"}, {level = 42, move = "CROSS_CHOP"}, {level = 49, move = "THUNDERBOLT"}, {level = 55, move = "THUNDER"}},
+  levelMoves = {{level = 1, move = "LEER"}, {level = 1, move = "THUNDERSHOCK"}, {level = 1, move = "QUICK_ATTACK"}, {level = 12, move = "SWIFT"}, {level = 20, move = "THUNDER_WAVE"}, {level = 24, move = "SCREECH"}, {level = 28, move = "THUNDERPUNCH"}, {level = 40, move = "LOW_KICK"}, {level = 46, move = "THUNDERBOLT"}, {level = 52, move = "LIGHT_SCREEN"}, {level = 58, move = "THUNDER"}},
   name = "ELECTIVIRE",
   anim = {tiles = 7, play = {{1, 8}, {2, 24}, {254, 4}, {3, 3}, {2, 3}, {253, 3}, {254, 2}, {3, 6}, {2, 6}, {253, 7}}, idle = {{254, 2}, {4, 6}, {0, 6}, {253, 1}, {5, 8}}},
   palette = {normal = {{255, 255, 41}, {197, 132, 41}}, shiny = {{255, 206, 0}, {148, 165, 0}}},

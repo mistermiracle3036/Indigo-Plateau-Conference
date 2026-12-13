@@ -1,12 +1,13 @@
 -- Source: official-stats
 -- PBS WildItemUncommon=MENTALHERB omitted: no corresponding Gen2 row slot
--- Dropped level moves absent from Crystal moveOrder: TEETERDANCE, FAKEOUT, KNOCKOFF, NATUREPOWER, ZENHEADBUTT, ENERGYBALL, ASTONISH
 -- Dropped tmhm moves absent from Crystal moveOrder: KNOCKOFF, FLING, FOCUSPUNCH, FOCUSBLAST, BRICKBREAK, DRAINPUNCH, POWERUPPUNCH, ENERGYBALL, SEEDBOMB, GRASSKNOT, HAIL, GIGAIMPACT, HYPERVOICE, UPROAR, FACADE, ROUND, ECHOEDVOICE, CONFIDE, NATUREPOWER, ZENHEADBUTT, DIVE, SCALD, WATERPULSE, GRASSYGLIDE, LEAFSTORM, BULLETSEED, MUDSHOT, MUDDYWATER, WEATHERBALL
 -- Same-move identifier normalization (accepted batch1 convention): MEGADRAIN=MEGA_DRAIN, FURYSWIPES=FURY_SWIPES, GIGADRAIN=GIGA_DRAIN, RAINDANCE=RAIN_DANCE, HYDROPUMP=HYDRO_PUMP, WATERGUN=WATER_GUN, ROCKSMASH=ROCK_SMASH, FIREPUNCH=FIRE_PUNCH, SUNNYDAY=SUNNY_DAY, ICEBEAM=ICE_BEAM, ICEPUNCH=ICE_PUNCH, ICYWIND=ICY_WIND, HYPERBEAM=HYPER_BEAM, HIDDENPOWER=HIDDEN_POWER, DOUBLETEAM=DOUBLE_TEAM, SLEEPTALK=SLEEP_TALK, SWORDSDANCE=SWORDS_DANCE, MEGAKICK=MEGA_KICK, BODYSLAM=BODY_SLAM, MEGAPUNCH=MEGA_PUNCH
 -- Art credit (catalog verbatim): Nuuk
 -- Shared icon proposal: ICON_ODDISH; cryBase proposal: POLIWAG; developer veto applies.
 -- Dex source game: heartgold.
 -- dex is a National Dex reference/order hint; Expanded Species assigns runtime numbers; no index assigned here.
+-- Level moves: scarlet-violet (PokeAPI), Crystal moves only; REQUESTS 2490.
+-- Dropped level moves absent from Crystal: FAKE_OUT
 return {
   {
     id = "LUDICOLO",
@@ -22,7 +23,7 @@ return {
     eggGroups = {"EGG_WATER_1", "EGG_PLANT"},
     eggGroupsRaw = 39,
     eggSteps = 15,
-    levelMoves = {{level = 1, move = "FLAIL"}, {level = 1, move = "MIST"}, {level = 1, move = "MEGA_DRAIN"}, {level = 1, move = "FURY_SWIPES"}, {level = 1, move = "BUBBLEBEAM"}, {level = 1, move = "GIGA_DRAIN"}, {level = 1, move = "RAIN_DANCE"}, {level = 1, move = "HYDRO_PUMP"}, {level = 1, move = "GROWL"}, {level = 1, move = "ABSORB"}, {level = 1, move = "WATER_GUN"}},
+    levelMoves = {{level = 1, move = "RAIN_DANCE"}, {level = 1, move = "BUBBLEBEAM"}},
     tmhm = {"THIEF", "THUNDERPUNCH", "ROCK_SMASH", "FIRE_PUNCH", "SUNNY_DAY", "SOLARBEAM", "GIGA_DRAIN", "SYNTHESIS", "BLIZZARD", "ICE_BEAM", "ICE_PUNCH", "ICY_WIND", "HYPER_BEAM", "STRENGTH", "HIDDEN_POWER", "SNORE", "FRUSTRATION", "RETURN", "ATTRACT", "DOUBLE_TEAM", "PROTECT", "SLEEP_TALK", "SUBSTITUTE", "SWAGGER", "SWORDS_DANCE", "TOXIC", "REST", "SURF", "WATERFALL", "RAIN_DANCE", "ENDURE", "MEGA_KICK", "BODY_SLAM", "MEGA_PUNCH", "WHIRLPOOL", "HYDRO_PUMP", "METRONOME", "AMNESIA", "ENCORE"},
     eggMoves = {},
     evolutions = {},

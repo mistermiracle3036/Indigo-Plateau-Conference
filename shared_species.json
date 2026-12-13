@@ -1,6 +1,6 @@
 {
   "contract": "shared-pokemon-identity",
-  "catalog_revision": "2026-12-08.2",
+  "catalog_revision": "2026-12-12.29",
   "generated_by": "tools/gen_expanded.py",
   "provides": [
     {
@@ -17,7 +17,7 @@
     {
       "entry_key": "pokemon:altaria:default:art:default",
       "registry_id": "ALTARIA",
-      "definition_sha256": "efcde13f8ded86bc5ca24af402e72b299cd96dea989c3802b199ea77ae97ad81",
+      "definition_sha256": "f6450804dbaf4e9ba75cd523c4af50e7fc5de2fd2a254b54ef5a81054a1d76b8",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/altaria_front.png",
@@ -59,9 +59,19 @@
       }
     },
     {
+      "entry_key": "pokemon:baltoy:default:art:default",
+      "registry_id": "BALTOY",
+      "definition_sha256": "9220319702f6670e8d208ae0759b0ac054d22ecb1dff134939e3dc8372bf5f8a",
+      "credit": "Pokemon Essentials GSC (Xaveriux and the Essentials GSC Team); 3rd, 4th and 5th generation devamped sprites by COMBOY, DarkDoom3000, Koolboyman, Akailsamu, Neslug, NICKtendo DS, Wes, pokekicks, Alpha Six, Jeremy, Lockerz102, josthR69, Koopaul, Parasect047, Ike, ClawdNyasu, Layle, SengirDev, Devicho, Metalflygon08, Nurseblissey, Lichen, jphyper, MrDustman, Sadfish, PoisonousGas, SageDeoxys, Taynathon.",
+      "assets": {
+        "front": "assets/species/baltoy_front.png",
+        "back": "assets/species/baltoy_back.png"
+      }
+    },
+    {
       "entry_key": "pokemon:barboach:default:art:default",
       "registry_id": "BARBOACH",
-      "definition_sha256": "50aadd819e2d6a03e71a245b6a3a3fce733af2280171c1067a704fdf2d145368",
+      "definition_sha256": "203d29303e3e9d4914f500b9ceb7d699e150b8cea197328e29db23f6a351ea4a",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/barboach_front.png",
@@ -72,7 +82,7 @@
     {
       "entry_key": "pokemon:beautifly:default:art:default",
       "registry_id": "BEAUTIFLY",
-      "definition_sha256": "95025d746129686827c0905f10795133fdb819655a80957710b39dce791fc1ba",
+      "definition_sha256": "52abfda91024a49d003a433d93825c62c44101c5f9462eeb1d64d71c916327d2",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/beautifly_front.png",
@@ -93,7 +103,7 @@
     {
       "entry_key": "pokemon:blaziken:default:art:default",
       "registry_id": "BLAZIKEN",
-      "definition_sha256": "180839a7b2353a88ef66f732a507f36d810a8441af20ccda9f02e7a468d322ed",
+      "definition_sha256": "2b6332831b6d4f34f87f540f9d00677f7ff3a940de6d8df1bdb0130846511ce4",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/blaziken_front.png",
@@ -104,7 +114,7 @@
     {
       "entry_key": "pokemon:camerupt:default:art:default",
       "registry_id": "CAMERUPT",
-      "definition_sha256": "314cf318e60635287aab8de764ecf0c003b3f2c184af87a3e3ab93af345230f9",
+      "definition_sha256": "2aac06720181f00ff7aa4a804a169fb8e59f3a626f6a5236237ecd93fcccc79c",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/camerupt_front.png",
@@ -113,9 +123,30 @@
       }
     },
     {
+      "entry_key": "pokemon:cascoon:default:art:default",
+      "registry_id": "CASCOON",
+      "definition_sha256": "ef16b42c1afdf7fc5d067531b0864226c0321c5527c5d0d087788d195ef1d527",
+      "credit": "Nuuk",
+      "assets": {
+        "front": "assets/species/cascoon_front.png",
+        "back": "assets/species/cascoon_back.png",
+        "anim": "assets/species/cascoon_anim.png"
+      }
+    },
+    {
+      "entry_key": "pokemon:claydol:default:art:default",
+      "registry_id": "CLAYDOL",
+      "definition_sha256": "066b37ddf56d39ad73e7ff8736bfa735dc97083bfb300fc2e639e542409c4153",
+      "credit": "Pokemon Essentials GSC (Xaveriux and the Essentials GSC Team); 3rd, 4th and 5th generation devamped sprites by COMBOY, DarkDoom3000, Koolboyman, Akailsamu, Neslug, NICKtendo DS, Wes, pokekicks, Alpha Six, Jeremy, Lockerz102, josthR69, Koopaul, Parasect047, Ike, ClawdNyasu, Layle, SengirDev, Devicho, Metalflygon08, Nurseblissey, Lichen, jphyper, MrDustman, Sadfish, PoisonousGas, SageDeoxys, Taynathon.",
+      "assets": {
+        "front": "assets/species/claydol_front.png",
+        "back": "assets/species/claydol_back.png"
+      }
+    },
+    {
       "entry_key": "pokemon:clodsire:default:art:default",
       "registry_id": "CLODSIRE",
-      "definition_sha256": "620ccd593d1e1a0bb06f5189898b14b476fcac09f612c67d8218ef5ea06787d5",
+      "definition_sha256": "9d3dce3f8176e5a202bcbc4f29d5fe599538857e17a37c47c709f136be55b974",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/clodsire_front.png",
@@ -126,7 +157,7 @@
     {
       "entry_key": "pokemon:combusken:default:art:default",
       "registry_id": "COMBUSKEN",
-      "definition_sha256": "664190243f80910713b6c7e59a93eeceeb3a69a32710f9d11c628173dc93fa53",
+      "definition_sha256": "5cfb896a192779a9ef0fc46aa6340a51a6e894a6db1cbce24c03cdc7e9a2e1ae",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/combusken_front.png",
@@ -137,7 +168,7 @@
     {
       "entry_key": "pokemon:delcatty:default:art:default",
       "registry_id": "DELCATTY",
-      "definition_sha256": "4c0a5b302629e44ad6ffec5ba0ae209428b11d8de0ae79e817bd8db963327755",
+      "definition_sha256": "1088024a28c4ec5cd10d0fcd29c8f7bb51e2d9c0a9329b38d01ff1f9f4f5ea57",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/delcatty_front.png",
@@ -149,7 +180,7 @@
     {
       "entry_key": "pokemon:dudunsparce:two-segment-form:art:two-segment-form",
       "registry_id": "DUDUNSPARCE",
-      "definition_sha256": "88a2b87904d7a6f4cdce5808f1c4edeed920501027a433253a5ff1bb86119440",
+      "definition_sha256": "36c477e273406ad135b42844e1bc2ba4d8c4f37ab6f3078c4053d006dd9a806c",
       "credit": "SageDeoxys",
       "assets": {
         "front": "assets/species/dudunsparce-two-segment-form_front.png",
@@ -158,9 +189,20 @@
       }
     },
     {
+      "entry_key": "pokemon:dustox:default:art:default",
+      "registry_id": "DUSTOX",
+      "definition_sha256": "38f140984a782cc12fa390b8c109d98667c2cc0937d5478f6c0132e6a6114ee5",
+      "credit": "Nuuk",
+      "assets": {
+        "front": "assets/species/dustox_front.png",
+        "back": "assets/species/dustox_back.png",
+        "anim": "assets/species/dustox_anim.png"
+      }
+    },
+    {
       "entry_key": "pokemon:electivire:default:art:default",
       "registry_id": "ELECTIVIRE",
-      "definition_sha256": "324bb80aa6075395d71af1e25f2d3be09bfdc8b2b3d4c879ed6925f32910e316",
+      "definition_sha256": "ae5f5cb9367fa907b67e0f4a421cb093834eec529267cac66b694604c27c5a09",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/electivire_front.png",
@@ -169,9 +211,19 @@
       }
     },
     {
+      "entry_key": "pokemon:empoleon:default:art:default",
+      "registry_id": "EMPOLEON",
+      "definition_sha256": "fd988e7ca136c219325a501d4038ee1d6b571f55d0619fd508bdf7e2b47afed5",
+      "credit": "bloodless (front), bloodless (back)",
+      "assets": {
+        "front": "assets/species/empoleon_front.png",
+        "back": "assets/species/empoleon_back.png"
+      }
+    },
+    {
       "entry_key": "pokemon:feebas:default:art:default",
       "registry_id": "FEEBAS",
-      "definition_sha256": "1f841eef6f4218c1caeaa7507fc173f4091f560bda65273623061206ef900292",
+      "definition_sha256": "de86a34e11c9f114accc3975088c59636ecdd2c1252f1a2c875a7e5810af6414",
       "credit": "RainbowDevs/Prism Team",
       "assets": {
         "front": "assets/species/feebas_front.png",
@@ -181,7 +233,7 @@
     {
       "entry_key": "pokemon:gabite:default:art:default",
       "registry_id": "GABITE",
-      "definition_sha256": "6cb1e73b3b480f18ec08940cd1b82161d81c942520c23e2510ccd884325f8dcf",
+      "definition_sha256": "f05586bb065f1b59fe6f23827cd1c4ac62a45f2f2f61d77996e339626452e68e",
       "credit": "retro_pokesprites (front), koolboyman (back)",
       "assets": {
         "front": "assets/species/gabite_front.png",
@@ -201,7 +253,7 @@
     {
       "entry_key": "pokemon:garchomp:default:art:default",
       "registry_id": "GARCHOMP",
-      "definition_sha256": "a17e3e71c5f73937a4a7398df0b6479dd3c51314d194faaee0cdffff23cc2233",
+      "definition_sha256": "65e1d49118e38cd902f2cd954020e57d706e111f922e4f9fb51f2cc91f08d24f",
       "credit": "retro_pokesprites (front), koolboyman (back)",
       "assets": {
         "front": "assets/species/garchomp_front.png",
@@ -211,7 +263,7 @@
     {
       "entry_key": "pokemon:gardevoir:default:art:default",
       "registry_id": "GARDEVOIR",
-      "definition_sha256": "26799ec80b0e64eb5b18617692a37729cc0ba616fe58a3f6c40d510181d6370b",
+      "definition_sha256": "8cded8f8381378813b40078da021f26481c34354d9ad03d71492759786eacecb",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/gardevoir_front.png",
@@ -223,7 +275,7 @@
     {
       "entry_key": "pokemon:gible:default:art:default",
       "registry_id": "GIBLE",
-      "definition_sha256": "2f279c3d1786a760129a565e082ec963664ba78cfb4299e0f4fcb1a674fc54cc",
+      "definition_sha256": "64689229e84893a6115d563b04dcdb7d162083564e325a76463743373b9ffad1",
       "credit": "retro_pokesprites (front), koolboyman (back)",
       "assets": {
         "front": "assets/species/gible_front.png",
@@ -233,7 +285,7 @@
     {
       "entry_key": "pokemon:gliscor:default:art:default",
       "registry_id": "GLISCOR",
-      "definition_sha256": "80d87e4157de2ae8ce5d72da51d6e9a992b686316ca8d147bbd1cca7d5ef367b",
+      "definition_sha256": "c7d63d672d2231cfc638f995a0ff162c86d293ca381ba28c93f9fd4bcaead031",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/gliscor_front.png",
@@ -254,7 +306,7 @@
     {
       "entry_key": "pokemon:grovyle:default:art:default",
       "registry_id": "GROVYLE",
-      "definition_sha256": "56f25dcacb5811e709ebe97b240f96eb647d3565d49469e345fc387198adc651",
+      "definition_sha256": "a17aca490f467c780652ea97d03ed3df190a4cb9497a285df549239ea1cbd678",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/grovyle_front.png",
@@ -266,7 +318,7 @@
     {
       "entry_key": "pokemon:kirlia:default:art:default",
       "registry_id": "KIRLIA",
-      "definition_sha256": "f035dcc8bb314269b9779e3e37dcafc5c4b05dcc260af37f6e4fb850c5e83be2",
+      "definition_sha256": "b3119bc6324a22dd0105ec37388c3e0aa263cb1f108aebfd7e53bf92bdb1e7d8",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/kirlia_front.png",
@@ -289,7 +341,7 @@
     {
       "entry_key": "pokemon:lombre:default:art:default",
       "registry_id": "LOMBRE",
-      "definition_sha256": "4eb6f546d32c59c65404e6296f0ef1bb03e61999ac016a5d32ea361dc2635701",
+      "definition_sha256": "6e47497a5189e2271784405be1e3742745b6ca7d88b233bdf1f878977953e5c3",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/lombre_front.png",
@@ -300,7 +352,7 @@
     {
       "entry_key": "pokemon:lotad:default:art:default",
       "registry_id": "LOTAD",
-      "definition_sha256": "5f839247184f77abf9ea612a4b21776b87895060183e16ff983c3697e6d3560a",
+      "definition_sha256": "16fd489ce89606ab4b35d820f7a322a9d8545faa1e264130443e379e5c14840b",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/lotad_front.png",
@@ -311,7 +363,7 @@
     {
       "entry_key": "pokemon:lucario:default:art:default",
       "registry_id": "LUCARIO",
-      "definition_sha256": "c48c58c6dd4155bb15cf342743a16f6e0cbb1ac0a5ff648debcd93e0943fa270",
+      "definition_sha256": "712067ca95840d4173030ff9295c4f21cae1c7b36c2c0a147837b8577efca8cc",
       "credit": "retro_pokesprites (front), koolboyman (back)",
       "assets": {
         "front": "assets/species/lucario_front.png",
@@ -321,7 +373,7 @@
     {
       "entry_key": "pokemon:ludicolo:default:art:default",
       "registry_id": "LUDICOLO",
-      "definition_sha256": "00eb2150e3202b56d51ea49a0dcaf8beb16297b3849875fcc12d9312cef91cc8",
+      "definition_sha256": "cb974bdd23b764e39a12f1bf3ed332bbc199da46db24fb4e2f3673226192e0d0",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/ludicolo_front.png",
@@ -332,7 +384,7 @@
     {
       "entry_key": "pokemon:magnezone:default:art:default",
       "registry_id": "MAGNEZONE",
-      "definition_sha256": "13fed000f3adc6ab8284af1bd9b2b6f1069ac4da170420412ade8ce31275ffab",
+      "definition_sha256": "551fd3046e214f43f15c27f4e33fa99a1046e8626e55172fd962840a40938f5d",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/magnezone_front.png",
@@ -343,7 +395,7 @@
     {
       "entry_key": "pokemon:medicham:default:art:default",
       "registry_id": "MEDICHAM",
-      "definition_sha256": "bd145726696e50bccd1e083d8a71d6863cbdfb1e07fcbcd5d8f35ea60738eb11",
+      "definition_sha256": "89d4e184714dc9b31a8663e9da1fda4e785d6f652f82f485d2d4b0ec230b4545",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/medicham_front.png",
@@ -354,7 +406,7 @@
     {
       "entry_key": "pokemon:meditite:default:art:default",
       "registry_id": "MEDITITE",
-      "definition_sha256": "b1c4574c8ec0ac077d3f6f0d8fcba6d3659da0f7f59613f7f1c80abd10961421",
+      "definition_sha256": "0a2469c09ac4ab3e95107106a0efa117bd102b3250c86380f9b5278b1d0a2262",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/meditite_front.png",
@@ -365,7 +417,7 @@
     {
       "entry_key": "pokemon:metagross:default:art:default",
       "registry_id": "METAGROSS",
-      "definition_sha256": "14179e81cbec4e6913b93c1e4c583df5ca07d0b534d5235f916cffc3a640d514",
+      "definition_sha256": "609016633b87fd7968d8f0cc08d99aac31ab978069bb2ba6d09902146f394eea",
       "credit": "RainbowDevs/Prism Team",
       "assets": {
         "front": "assets/species/metagross_front.png",
@@ -385,7 +437,7 @@
     {
       "entry_key": "pokemon:milotic:default:art:default",
       "registry_id": "MILOTIC",
-      "definition_sha256": "8158ecef3f0622eeb5f57681736e00aedf54a155bd92989a5a25713a09dce40f",
+      "definition_sha256": "169620ed9920259df132b07402799e5e9bad2c7c8c9e8356d9ed65179da46ded",
       "credit": "RainbowDevs/Prism Team",
       "assets": {
         "front": "assets/species/milotic_front.png",
@@ -395,7 +447,7 @@
     {
       "entry_key": "pokemon:mismagius:default:art:default",
       "registry_id": "MISMAGIUS",
-      "definition_sha256": "76a729a26d9c0923d99cedeebe0930649a15d4a95b555f49974b1cc7d0606654",
+      "definition_sha256": "443cc50c62d5c5861a101e63697809d959f721f2fb19d819046c52ff8b97008d",
       "credit": "bloodless (with SoupPotato)",
       "assets": {
         "front": "assets/species/mismagius_front.png",
@@ -406,7 +458,7 @@
     {
       "entry_key": "pokemon:nincada:default:art:default",
       "registry_id": "NINCADA",
-      "definition_sha256": "e3b09625caad87a42063a1d64b60f411292fbe6cd8d0e96f3345648a6a0165a7",
+      "definition_sha256": "4cd02730819e5de0e1ee879bdfcd1e86a2261b065f49860df9bd78240cf8cf06",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/nincada_front.png",
@@ -417,7 +469,7 @@
     {
       "entry_key": "pokemon:ninjask:default:art:default",
       "registry_id": "NINJASK",
-      "definition_sha256": "2d1a7759528ffd05771a9ed2238e3812e0bbe62f60862ec2f242b8c9f99060f2",
+      "definition_sha256": "8f722892c57fed3e685555363048ef6c6b8d8ccda307850c13116fcc8e68d98a",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/ninjask_front.png",
@@ -428,7 +480,7 @@
     {
       "entry_key": "pokemon:numel:default:art:default",
       "registry_id": "NUMEL",
-      "definition_sha256": "446d238d50adba52265611bff86cc589c3d0b0fd71f3dced4b2e6420692e31db",
+      "definition_sha256": "1448f1ff2eb7173cf1a7d4c4d76bfe743ebeeed6df41359a431b06b340992465",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/numel_front.png",
@@ -449,7 +501,7 @@
     {
       "entry_key": "pokemon:piplup:default:art:default",
       "registry_id": "PIPLUP",
-      "definition_sha256": "95ac8f013e57b31c5be88a0740fca0517a1991d1584599c85cf4aa1cb05771ce",
+      "definition_sha256": "e9313048bacba60708c237cc2c27f8f2f196d52ca83a987099bbe62309300f76",
       "credit": "bloodless",
       "assets": {
         "front": "assets/species/piplup_front.png",
@@ -460,7 +512,7 @@
     {
       "entry_key": "pokemon:porygon-z:default:art:default",
       "registry_id": "PORYGON_Z",
-      "definition_sha256": "8abba271036ba09c264fa0ad42c2f5554e10767343a6fd5e5e75a4632dcd3893",
+      "definition_sha256": "0481e85552c0802c0740c0458cea427b55ec8acb4172ab54aa4c576a5bf39fee",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/porygon-z_front.png",
@@ -469,9 +521,19 @@
       }
     },
     {
+      "entry_key": "pokemon:prinplup:default:art:default",
+      "registry_id": "PRINPLUP",
+      "definition_sha256": "a3bbe559193c7279efd198795e23fcf484d2db6bd920b44e8fd2db4d3b067ea8",
+      "credit": "bloodless (front), bloodless (back)",
+      "assets": {
+        "front": "assets/species/prinplup_front.png",
+        "back": "assets/species/prinplup_back.png"
+      }
+    },
+    {
       "entry_key": "pokemon:ralts:default:art:default",
       "registry_id": "RALTS",
-      "definition_sha256": "444d0e6b960dbda42c046be571561ef679f6f8005e64216cb8e9bcd8b64b4b17",
+      "definition_sha256": "bdacb4c20299ad54820c1c13e486dce63c5039bae84c8513b17c90cf55beb9f9",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/ralts_front.png",
@@ -483,7 +545,7 @@
     {
       "entry_key": "pokemon:rhyperior:default:art:default",
       "registry_id": "RHYPERIOR",
-      "definition_sha256": "b8e487d1c61d56e03e725a40fdc1f5efeb96eccaf014850086aad5bbb4c7ffb0",
+      "definition_sha256": "ca7ac73e8002fb0bed91016eafc0223141c2cc9431271df0dd1566ddc06fb6e7",
       "credit": "Scarlax (edited sprite by Egg3ggEgg)",
       "assets": {
         "front": "assets/species/rhyperior_front.png",
@@ -504,7 +566,7 @@
     {
       "entry_key": "pokemon:roselia:default:art:default",
       "registry_id": "ROSELIA",
-      "definition_sha256": "209a6a6003c944fb49391f60d477867012f4afa1ef63abb7fbd764848adf91db",
+      "definition_sha256": "64c719a2c003ac12ce71f4077047c9d72a6e3fb796d2794b328e4ce6cc08ecc4",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/roselia_front.png",
@@ -525,7 +587,7 @@
     {
       "entry_key": "pokemon:sceptile:default:art:default",
       "registry_id": "SCEPTILE",
-      "definition_sha256": "93b998055fdd1893632041bc87b6acab03d7b19a7f8c13219422c8626a368ea3",
+      "definition_sha256": "7f48a9edbafe674de659b5680f1a91126aef794520ab68bc29580f20c99f82dd",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/sceptile_front.png",
@@ -546,9 +608,20 @@
       }
     },
     {
+      "entry_key": "pokemon:shedinja:default:art:default",
+      "registry_id": "SHEDINJA",
+      "definition_sha256": "87ad8719d359c812f6a1a642158071b3ec667d225c92865c7ee1bbfd1ff3644b",
+      "credit": "Nuuk",
+      "assets": {
+        "front": "assets/species/shedinja_front.png",
+        "back": "assets/species/shedinja_back.png",
+        "anim": "assets/species/shedinja_anim.png"
+      }
+    },
+    {
       "entry_key": "pokemon:silcoon:default:art:default",
       "registry_id": "SILCOON",
-      "definition_sha256": "699063f4b670dfc9e55a588d300ed3ac067124497ab339050a309ef16c13f7a6",
+      "definition_sha256": "b981ca4eb30c4ea405e868b2ba18cc8475c0c9f248da374a074402c41fd76ab7",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/silcoon_front.png",
@@ -559,7 +632,7 @@
     {
       "entry_key": "pokemon:skitty:default:art:default",
       "registry_id": "SKITTY",
-      "definition_sha256": "149a65c0871a49ad67f58cbe15f383132afb13dabdd61ea74ecb22b0d9297673",
+      "definition_sha256": "0651a4e89f117f7a0ed17fd4b604c6f324b9f368aa6c6275e2ca1cf74a80cc2d",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/skitty_front.png",
@@ -582,7 +655,7 @@
     {
       "entry_key": "pokemon:staraptor:default:art:default",
       "registry_id": "STARAPTOR",
-      "definition_sha256": "4a7c62e67631b2b2c79dbc661e672194b1e054de9ac7a24f7264afdaf9e1be93",
+      "definition_sha256": "cb581bec7b55fef838e60f57059036e7bf48c86e4fa98f4deb617678f0c9d053",
       "credit": "bloodless",
       "assets": {
         "front": "assets/species/staraptor_front.png",
@@ -593,7 +666,7 @@
     {
       "entry_key": "pokemon:staravia:default:art:default",
       "registry_id": "STARAVIA",
-      "definition_sha256": "f7cf75096b8d1eb233e24541dfc118e5976de9a8919e04de2b25eaca6c13e1d6",
+      "definition_sha256": "d5580f4776ece45fb88646f935da43bc77665b2ece3a448a435f184b49c94c7f",
       "credit": "bloodless",
       "assets": {
         "front": "assets/species/staravia_front.png",
@@ -615,7 +688,7 @@
     {
       "entry_key": "pokemon:swablu:default:art:default",
       "registry_id": "SWABLU",
-      "definition_sha256": "33e9afd577548b0b49e18ce1f82f66dcb3f75c7e1d1d7f5e5a25e8de8c9fe46f",
+      "definition_sha256": "fed7612243f8db0e8dd1639a92d3ee567809749c72f44f69d00b3971fcfcbf66",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/swablu_front.png",
@@ -626,7 +699,7 @@
     {
       "entry_key": "pokemon:togekiss:default:art:default",
       "registry_id": "TOGEKISS",
-      "definition_sha256": "8be2975ebd6efdeb60ff563fba170eee30f63547bfd2dc3d1c4cc2e24e28ae85",
+      "definition_sha256": "f38e9631a10ac06103739a1bc7ec71ae2761c5bfa2800d1b5b930b31d32d0654",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/togekiss_front.png",
@@ -692,7 +765,7 @@
     {
       "entry_key": "pokemon:whiscash:default:art:default",
       "registry_id": "WHISCASH",
-      "definition_sha256": "c2bd5087ad869b68820a2c45c13aec330999364eaaf970de1f737628b630c33a",
+      "definition_sha256": "1e3c3f6dff00ac73ac3d11a51836d41ba0dee19e83cc67a4c86980b23d68033e",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/whiscash_front.png",
@@ -713,7 +786,7 @@
     {
       "entry_key": "pokemon:wooper:paldean:art:paldean",
       "registry_id": "WOOPER_PALDEAN",
-      "definition_sha256": "2ce406e986c5f06cc5adc5fcf21f5442371c8234a179211e3be163b1831ce47d",
+      "definition_sha256": "c6766a6ab7184b29a68ba190c70be4c0606f09cdb9e93ab62849a36175200c75",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/wooper-paldean_front.png",
@@ -724,7 +797,7 @@
     {
       "entry_key": "pokemon:wurmple:default:art:default",
       "registry_id": "WURMPLE",
-      "definition_sha256": "e3bb1e6b81734c7dcf9c26090c30965c5ed47752abc49d1bc4392917666afb45",
+      "definition_sha256": "a999cec2644b91bc4f6acbc6ac5de798e995c12ed1a84e8954e5023cb2ccf41d",
       "credit": "Nuuk",
       "assets": {
         "front": "assets/species/wurmple_front.png",
@@ -735,7 +808,7 @@
     {
       "entry_key": "pokemon:zoroark:default:art:default",
       "registry_id": "ZOROARK",
-      "definition_sha256": "9497ecc139119d8c3ba0ba3a311661ec2caa25a333d1b39272069897961a4a8a",
+      "definition_sha256": "00f58271db85832784dc8cff4420c843f81dc295c33490aeaf18e54c071b59fe",
       "credit": "Bummer",
       "assets": {
         "front": "assets/species/zoroark_front.png",
