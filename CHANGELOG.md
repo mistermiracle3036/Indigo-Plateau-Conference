@@ -1,13 +1,20 @@
-## 1.1.117-arenas.1
-
-Expose weighted Ecruteak, Indigo and Blackthorn draws to Orre. Validate each round against its original team track and cap.
-
 # Changelog
 
 All notable changes to Indigo Plateau Conference are documented here.
 Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
+
+## 1.1.117
+
+Private phone test.
+
+- The Orre Colosseums can now draw their challengers from the
+  Conference: The Under, the Realgam roof and Deep join Phenac and
+  Pyrite, each with its own round sizes (from three-a-side up to full
+  six-on-six at Deep) and the team setting you play on. Orre Towns runs
+  the courts. The Conference's own Johto cups, trophies and progress
+  are unchanged.
 
 ## 1.1.116
 
