@@ -1,3 +1,7 @@
+## 1.1.117-arenas.1
+
+Expose weighted Ecruteak, Indigo and Blackthorn draws to Orre. Validate each round against its original team track and cap.
+
 # Changelog
 
 All notable changes to Indigo Plateau Conference are documented here.

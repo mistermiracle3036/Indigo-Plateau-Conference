@@ -1,5 +1,3 @@
--- IPC 1.1.112. Apply fixed.patch and main.patch to the IPC root and put
--- this file beside weighted_cups.lua. main.patch wires the adapter and UI.
 -- The host owns run history, progression, and any edits to battle copies.
 return function(Cups, byKey, drawTrack, cardBlocked, expandedIds)
   local api = {api_version = 1, supported = Cups.fixedSeats == true}
@@ -7,6 +5,13 @@ return function(Cups, byKey, drawTrack, cardBlocked, expandedIds)
     pyrite = {profile = "GOLDENROD_POKECENTER_1F", fixed = {[2]="ROUGHNECK", [3]="LINEBACKER"}},
     phenac = {profile = "VIOLET_POKECENTER_1F", fixed = {[4]="SOCIALITE"}},
   }
+  venues.under = {profile="ECRUTEAK_POKECENTER_1F"}
+  venues.realgam = {profile="INDIGO_PLATEAU_POKECENTER_1F"}
+  venues.deep = {profile="BLACKTHORN_POKECENTER_1F"}
+  function api.cap(id,r)
+    local venue = venues[id]
+    if venue then return Cups.cap(venue.profile,r) end
+  end
   local held = {WES=true, MICHAEL=true, GONZAP=true, EVICE=true, LOOKER=true}
   local function allowed(key)
     local guest = byKey[key]
@@ -56,7 +61,16 @@ return function(Cups, byKey, drawTrack, cardBlocked, expandedIds)
     local venue, track = venues[card.id], Cups.teams(card.track)
     if not venue or card.venue ~= venue.profile or not track
         or (card.track ~= "gen12" and card.track ~= "expanded") then return false end
-    local fixed = card.story and venue.fixed or {}
+    -- Open draws use IPC validation, including its single rare Indigo team.
+    if not card.story then
+      for r = 1, 4 do
+        local row = card.rounds[r]
+        if type(row) ~= "table" or not allowed(row.key) or row.fixed ~= false then return false end
+      end
+      return Cups.valid(card, byKey)
+    end
+    if not venue.fixed then return false end
+    local fixed = venue.fixed
     for r = 1, 4 do
       local row, pin = card.rounds[r], fixed[r]
       if type(row) ~= "table" or not allowed(row.key) or card.keys[r] ~= row.key
@@ -86,7 +100,7 @@ return function(Cups, byKey, drawTrack, cardBlocked, expandedIds)
   -- History is a newest-first list of encountered key arrays, as in IPC.
   function api.draw(id, story, history, rng)
     local venue = venues[id]
-    if not venue or type(story) ~= "boolean" then return nil, "invalid" end
+    if not venue or type(story) ~= "boolean" or (story and not venue.fixed) then return nil, "invalid" end
     local fixed, pool = story and venue.fixed or {}, {}
     for key, foe in pairs(byKey) do
       if allowed(key) and not reserved(fixed, key) then pool[key] = foe end
