@@ -5,6 +5,17 @@ Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
 
+## 1.1.116
+
+Private phone test.
+
+- Groundwork for the Orre cups at Pyrite and Phenac, which other mods
+  will run: the Conference can now lend them its challengers, with a
+  set opponent in a story round, and their battles show the
+  challenger's picture and keep the SHIFT party list to the Pokemon you
+  picked. Nothing changes in the Conference's own cups.
+
+
 ## 1.1.115
 
 Private phone test.
