@@ -1,5 +1,12 @@
 # Credits
 
+## Private 1.1.113 League props
+
+The League cauldron and relay torch on Route 23 (`assets/props/ceremony/`,
+morning, day and night) are original art drawn for this project by the
+developer in ChatGPT, copied byte-for-byte from the developer's
+`johto-six-landmarks` return.
+
 ## Private 1.1.92 commissioned Guzma
 
 Guzma battle and overworld sprite art commissioned from **Bani** (delivered

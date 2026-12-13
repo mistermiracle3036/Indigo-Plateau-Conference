@@ -1,5 +1,11 @@
 # Third-party notices
 
+## Private 1.1.113 League props
+
+The League cauldron and relay torch (`assets/props/ceremony/`) are not
+third-party art: they were drawn for this project by the developer in
+ChatGPT. No outside sprite pack is used in them.
+
 ## Private 1.1.92 commissioned Guzma
 
 Commissioned Guzma battle and overworld art by **Bani**, delivered 2026-11-07
