@@ -15,8 +15,8 @@ Private phone test.
   changes; only its experience moves up to fit.
 - Their real evolutions work: Piplup can become Prinplup and Empoleon,
   Wurmple's Cascoon line reaches Dustox, and Nincada leaves a Shedinja.
-- On the Expanded team setting, the challenger BUCK now brings the Baltoy
-  and Claydol he was always meant to have.
+- BUCK's Expanded team now brings the Baltoy and Claydol it was waiting
+  for.
 
 
 ## 1.1.113
