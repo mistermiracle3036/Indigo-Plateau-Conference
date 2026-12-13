@@ -3055,6 +3055,18 @@ return function(mod)
     return nil
   end
 
+  conferenceApi.orre = assert(load(assert(mod:read("orre_draw.lua")), "IPC Orre"))()(
+    Cups, BY_KEY, drawTrack, cardBlocked, EXPANDED_IDS)
+  function conferenceApi.orre.battleKey(battle)
+    local trainer = type(battle) == "table" and battle.trainer
+    if type(trainer) ~= "table" then return nil end
+    local key, id = trainer.orreConferenceKey, trainer.memberId
+    if type(key) == "string" and type(id) == "string" and id:sub(1, 9) == "ORRE_CUP_"
+        and id:sub(-#key - 1) == "_" .. key and conferenceApi.orre.guest(key) then
+      return key
+    end
+  end
+
   local function newDraw()
     local _, id = venue()
     assert(Cups.cups[id], "No cup for draw")
@@ -3319,12 +3331,23 @@ return function(mod)
       end
 
       PartyMenu.new = function(game, opts)
-        if ourBattle and activePlayerParty and type(opts) == "table"
-            and opts.party == nil then
-          local cappedOpts = {}
-          for key, value in pairs(opts) do cappedOpts[key] = value end
-          cappedOpts.party = activePlayerParty
-          opts = cappedOpts
+        if type(opts) == "table" and opts.party == nil then
+          local party = ourBattle and activePlayerParty
+          if not party and opts.battle == true then
+            -- SHIFT may omit opts.party. Use the actual live selection.
+            local stack = game and game.stack
+            local top = stack and type(stack.top) == "function" and stack:top()
+            local battle = type(top) == "table" and top.battle
+            if conferenceApi.orre.battleKey(battle) and type(battle.party) == "table" then
+              party = battle.party
+            end
+          end
+          if party then
+            local cappedOpts = {}
+            for key, value in pairs(opts) do cappedOpts[key] = value end
+            cappedOpts.party = party
+            opts = cappedOpts
+          end
         end
         return original(game, opts)
       end
@@ -3388,7 +3411,8 @@ return function(mod)
       local original = BattleState._ipcOriginals.new
       BattleState.new = function(game, opts)
         local state = original(game, opts)
-        local front = ourBattle and BATTLE_FRONTS[spawnedFoeKey]
+        local battleKey = ourBattle and spawnedFoeKey or conferenceApi.orre.battleKey(opts and opts.battle)
+        local front = battleKey and BATTLE_FRONTS[battleKey]
         -- These pictures are loaded from the player's imported ROM cache.
         -- Never distribute copies or replace a shared trainer class record.
         -- 1.1.96: Eusine battles with Crystal's own
@@ -3403,7 +3427,7 @@ return function(mod)
           OAK = "POKEMON_PROF", PETREL = "EXECUTIVEM",
           ROCKET_EXECUTIVE = "EXECUTIVEM", EUSINE = "MYSTICALMAN",
           CHEF = "GENTLEMAN" }
-        local romClass = ourBattle and romClasses[spawnedFoeKey]
+        local romClass = battleKey and romClasses[battleKey]
         if romClass then
           local hud = game and game.data and game.data.gen2MenuGfx
             and game.data.gen2MenuGfx.battleHud
@@ -3417,14 +3441,14 @@ return function(mod)
           if loaded and image then
             state.enemyTrainerImage = image
             state.enemyTrainerPath = front
-            state.enemyTrainerTrueColor = TRUE_COLOR_FRONTS[spawnedFoeKey] == true
+            state.enemyTrainerTrueColor = TRUE_COLOR_FRONTS[battleKey] == true
             if romClass then
               state.enemyTrainerTrueColor = false
               state.enemyTrainerClass = romClass -- native picture palette
             end
             state.showEnemyTrainer = true
           else
-            probe("GUEST PIC %s\n%s", tostring(spawnedFoeKey), tostring(image))
+            probe("GUEST PIC %s\n%s", tostring(battleKey), tostring(image))
           end
         end
         return state

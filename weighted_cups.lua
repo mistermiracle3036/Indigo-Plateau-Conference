@@ -90,7 +90,10 @@ return function(tracks)
     table.sort(out)
     return out
   end
-  function M.draw(id,byKey,history,rng,legacy,track)
+  -- Optional fixed[r] names a Full Gen 1/2 guest. It takes no random rolls.
+  -- The caller filters the pools and validates eligibility and saved seats.
+  M.fixedSeats = true
+  function M.draw(id,byKey,history,rng,legacy,track,fixed)
     local teams=assert(tracks[track or 'gen12'],'Unknown IPC team track')
     local cup=assert(M.cups[id]); rng=rng or math.random
     local pools={{},{},{},{}}
@@ -104,7 +107,8 @@ return function(tracks)
     local card={schema=M.schema,venue=id,rounds={},keys={},encountered={},track=track or 'gen12'}
     local hasLegend=false
     for r=1,4 do
-      local key=legacy and legacy[r]
+      local locked=fixed and fixed[r]
+      local key=locked or (legacy and legacy[r])
       if not key then
         local tw={}; for t=1,4 do tw[t]=#pools[t]>0 and cup[2][t]*tierRound[r][t] or 0 end
         local pool=pools[pick(tw,rng)]
@@ -112,11 +116,12 @@ return function(tracks)
         key=pool[pick(weights,rng)]
       end
       -- Old saves keep their opponents and progress; Full is a deterministic migration.
-      local strength=legacy and 'Full' or strengths[pick(cup[3],rng)]
-      local special=not legacy and not hasLegend and id=='INDIGO_PLATEAU_POKECENTER_1F'
+      local strength=(legacy or locked) and 'Full' or strengths[pick(cup[3],rng)]
+      local special=not locked and not legacy and not hasLegend and id=='INDIGO_PLATEAU_POKECENTER_1F'
         and strength=='Full' and teams[key].legendary and rng()<legendRate[r] or false
       local size=M.cap(id,r)
-      local party=special and teams[key].legendary[size] or teams[key].variants[strength][size]
+      local team=(locked and tracks.gen12 or teams)[key]
+      local party=special and team.legendary[size] or team.variants[strength][size]
       card.keys[r]=key
       card.rounds[r]={key=key,strength=strength,legendary=special,party=clone(party)}
       if special then hasLegend=true end
