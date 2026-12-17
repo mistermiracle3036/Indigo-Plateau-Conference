@@ -43,7 +43,7 @@
 local Runtime = require("src.mods.Runtime")
 
 return function(mod)
-  local VERSION = "1.1.117"
+  local VERSION = "1.1.118"
   local MOD_ID = "indigo_conference"
   local weightedTeams = assert(load(assert(mod:read("weighted_teams.lua")), "IPC teams"))()
   -- 1.1.69: the approved expanded track, the reviewed developer
@@ -2763,9 +2763,8 @@ return function(mod)
   -- so a Pokemon of one of these species snagged from another mod's trainer
   -- (Trainer Journey lends them) was held out of the party by the Expanded
   -- Species save guardian after a switch to Gen 1/2. The team setting now
-  -- decides only which teams the Conference draws. registerShared shares an
-  -- identical record with JQP or the framework and refuses -- visibly, in
-  -- [ERRS] -- a different one.
+  -- decides only which teams the Conference draws. (Since 1.1.118 the
+  -- registering is Expanded Species' alone -- see below.)
   --
   -- WHEN: here, in the entry chunk. Registries freeze at the merge boundary
   -- after every mod loads (engine Loader.lua:2151-2153), and mod.options:get
@@ -2780,64 +2779,49 @@ return function(mod)
     return mod.options:get("team_set") == "expanded" and "expanded" or "gen12"
   end
   local BOOT_TEAM_SET = teamSetting()
-  local EXPANDED_IDS, REGISTERED = {}, {}
+  -- 1.1.118 (REQUESTS 2968; developer 2026-12-17, "one species mod",
+  -- REQUESTS 2967): IPC REGISTERS NO SPECIES. Expanded Species registers
+  -- every added species (0.11.1 has all 76 IPC's teams use, same ids, same
+  -- definitions and art). IPC ships no definitions, art, shared_species.json
+  -- or embedded runtime any more; it only USES the species, by the same ids.
+  -- Whether one can be fielded is decided by whether the SPECIES exists in
+  -- the loaded game (game.data.pokemon), never by which mods are installed.
+  -- That table is only complete after every mod has loaded, so it is read
+  -- when a team is chosen, not here in the entry chunk.
+  local EXPANDED_IDS = {}
   for _, row in ipairs(SPECIES_INDEX) do EXPANDED_IDS[row.id] = true end
-  do   -- every team set since 1.1.105 (see above)
-    local ok, err = pcall(function()
-      local api = load(assert(mod:read("lib/expanded_species_runtime.lua")),
-        "IPC species runtime")()(mod, { embedded = true })
-      for _, row in ipairs(SPECIES_INDEX) do
-        local okRow, rowErr = pcall(function()
-          local def = assert(load(assert(mod:read(row.file)), row.file)())[1]
-          def.spriteFront = mod.assets:path(row.front)
-          -- The runtime requires a back path. Every catalog entry IPC carries
-          -- has one since 1.1.109 (Obstagoon's back, catalog 2026-12-08.2,
-          -- REQUESTS 2410); the front stays as the fallback for a future
-          -- entry without one. Paths are provider-local -- they do not take
-          -- part in the shared-record comparison.
-          def.spriteBack = mod.assets:path(row.back or row.front)
-          -- 1.1.78 (catalog 2026-10-14.1): a species whose catalog
-          -- definition carries `anim` gets its animation sheet from IPC's own
-          -- bundled copy. Provider-local path, ignored by sameSpeciesData.
-          if type(def.anim) == "table" and row.anim then
-            def.anim.sheet = mod.assets:path(row.anim)
-          end
-          -- 1.1.84 (catalog 2026-10-31.2): the twelve Partner Cup
-          -- species ship their own Essentials GSC party icon (16x32, two frames)
-          -- instead of the iconFallback. JQP carries the same field, so the two
-          -- providers' records still match.
-          if row.icon then
-            def.icon = { image = mod.assets:path(row.icon), frames = 2, width = 16, height = 32 }
-          end
-          -- 1.1.77: runtime 0.8.2 (Expanded-Species 333be78) does what IPC's
-          -- 1.1.75/1.1.76 shims did, for every provider alike: converts the
-          -- catalog's imperial dexEntry to the metric shape engine v0.3.61+
-          -- requires on Gen 2, and registers each species' cryBase as a
-          -- derived cry ( part 1, 131 part 3). Both shims removed.
-          local rec, how = api.registerShared(mod, def)
-          if rec then REGISTERED[row.id] = true
-          else errs("SPECIES %s\n%s", row.id, tostring(how)) end
-        end)
-        if not okRow then errs("SPECIES %s\n%s", row.id, tostring(rowErr)) end
-      end
-    end)
-    if not ok then errs("SPECIES RUNTIME\n%s", tostring(err)) end
-  end
 
-  -- A species is usable when it is vanilla, or IPC registered it this boot.
-  local function speciesAvailable(s) return not EXPANDED_IDS[s] or REGISTERED[s] == true end
-  -- New ordinary draws use the expanded track only when EVERY species it
-  -- needs registered; one refusal keeps ordinary cups on Gen 1/2 and says
-  -- so (host + [ERRS]) rather than substituting inside a team.
-  local EXPANDED_READY = false
-  if BOOT_TEAM_SET == "expanded" then
-    EXPANDED_READY = true
-    for _, row in ipairs(SPECIES_INDEX) do
-      if row.normal and not REGISTERED[row.id] then EXPANDED_READY = false end
-    end
-    if not EXPANDED_READY then errs("EXPANDED OFF\nnormal species failed") end
+  -- A species is usable when it is vanilla, or the loaded game has it.
+  local function speciesAvailable(s)
+    if not EXPANDED_IDS[s] then return true end
+    local pokemon = mod.game and mod.game.data and mod.game.data.pokemon
+    return type(pokemon) == "table" and pokemon[s] ~= nil
   end
-  local function drawTrack() return EXPANDED_READY and "expanded" or "gen12" end
+  -- New ordinary draws use the expanded track only when EVERY species it
+  -- needs exists; one missing keeps ordinary cups on Gen 1/2 and says so
+  -- (host + [ERRS]) rather than substituting inside a team. Registries are
+  -- frozen once the game runs, so the answer is worked out once.
+  local expandedReadyMemo
+  local function expandedReady()
+    if BOOT_TEAM_SET ~= "expanded" then return false end
+    if expandedReadyMemo ~= nil then return expandedReadyMemo end
+    if not (mod.game and mod.game.data and type(mod.game.data.pokemon) == "table") then
+      return false   -- no game yet: decide later, do not cache
+    end
+    local ready, missing = true, {}
+    for _, row in ipairs(SPECIES_INDEX) do
+      if row.normal and not speciesAvailable(row.id) then
+        ready = false
+        missing[#missing + 1] = row.id
+      end
+    end
+    if not ready then
+      errs("EXPANDED OFF\nmissing %d species", #missing)
+    end
+    expandedReadyMemo = ready
+    return ready
+  end
+  local function drawTrack() return expandedReady() and "expanded" or "gen12" end
 
   -- 1.0.0 INVERTED THIS, and the inversion is the careful part -- players
   -- should not see DRAW / ARM OK / PARTY HOOK in [ERRS] during normal play.
@@ -4461,7 +4445,7 @@ return function(mod)
     -- 1.1.69: Expanded chosen but a species refused to register -- ordinary
     -- cups run on Gen 1/2 this boot, and the player is told, not left to
     -- notice ([ERRS] has the species and reason).
-    if r == 1 and BOOT_TEAM_SET == "expanded" and not EXPANDED_READY then
+    if r == 1 and BOOT_TEAM_SET == "expanded" and not expandedReady() then
       table.insert(rows, 1,
         { "text", "Expanded teams\ncouldn't load.\fThis cup uses\nGen 1/2 teams." })
     end

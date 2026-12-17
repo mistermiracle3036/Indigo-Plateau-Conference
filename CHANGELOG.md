@@ -5,6 +5,20 @@ Format follows [keep a changelog](https://keepachangelog.com/); the top
 heading always equals the version in `manifest.json`.
 
 
+## 1.1.118
+
+Private phone test.
+
+- The newer Pokemon the Conference's challengers use (Ralts, Gible,
+  Lucario and the rest, 76 in all) now come from Expanded Species, the
+  one mod that adds Pokemon. The Conference no longer carries its own
+  copy. Every team, cup and save is the same as before.
+- Playing without Expanded Species: the Conference still runs, on the
+  Gen 1/2 teams, and fields only Pokemon that are in your game. Choosing
+  Expanded teams then tells you they couldn't load, as before.
+- The artists of those Pokemon's pictures are now credited by Expanded
+  Species, where the pictures ship.
+
 ## 1.1.117
 
 Private phone test.
